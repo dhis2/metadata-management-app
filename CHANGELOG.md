@@ -1,3 +1,10 @@
+## [0.185.1](https://github.com/dhis2/metadata-management-app/compare/v0.185.0...v0.185.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* [DHIS2-22570] Align program rule labels with the Maintenance app ([#1062](https://github.com/dhis2/metadata-management-app/issues/1062)) ([9b882ab](https://github.com/dhis2/metadata-management-app/commit/9b882ab8257ddfa14297fdd22577c3e0641ed46f))
+
 # [0.185.0](https://github.com/dhis2/metadata-management-app/compare/v0.184.4...v0.185.0) (2026-11-09)
 
 
