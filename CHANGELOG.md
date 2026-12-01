@@ -1,3 +1,10 @@
+## [0.185.2](https://github.com/dhis2/metadata-management-app/compare/v0.185.1...v0.185.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* aggregation type required for data elements [DHIS2-22397] ([#1063](https://github.com/dhis2/metadata-management-app/issues/1063)) ([9a70dac](https://github.com/dhis2/metadata-management-app/commit/9a70dac2cf27f187c8f7a4dbf15b058d1c9b597c))
+
 ## [0.185.1](https://github.com/dhis2/metadata-management-app/compare/v0.185.0...v0.185.1) (2026-11-29)
 
 
