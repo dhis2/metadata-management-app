@@ -1,3 +1,10 @@
+## [0.185.4](https://github.com/dhis2/metadata-management-app/compare/v0.185.3...v0.185.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* coordinates [DHIS2-21792] ([#1059](https://github.com/dhis2/metadata-management-app/issues/1059)) ([951f8a2](https://github.com/dhis2/metadata-management-app/commit/951f8a2a71975e7ca8a572bf172320096dc5372f))
+
 ## [0.185.3](https://github.com/dhis2/metadata-management-app/compare/v0.185.2...v0.185.3) (2026-12-02)
 
 
