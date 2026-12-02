@@ -15,7 +15,7 @@ const DownloadPDF = ({ model, onClose }: ExtraActionProps) => {
             icon={<IconFileDocument16 />}
             href={pdfUrl}
             onClick={() => {
-                // neccessary because MenuItem prevents default onClick if one is provided
+                // necessary because MenuItem prevents default onClick if one is provided
                 window.open(pdfUrl, '_blank')
                 onClose()
             }}

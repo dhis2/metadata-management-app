@@ -27,10 +27,6 @@ generateDefaultListTests({
     customData,
 })
 
-xdescribe('Data sets additional tests', () => {
-    it('should filter by form type', () => {})
-})
-
 describe('Data sets PDF download action', () => {
     const renderList = generateRenderer(
         { section, mockSchema },
