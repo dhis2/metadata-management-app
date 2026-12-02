@@ -89,6 +89,11 @@ export const ActionShowDetails = ({ onClick }: { onClick: () => void }) => {
     )
 }
 
+export type ExtraActionProps = {
+    model: BaseListModel
+    onClose: () => void
+}
+
 type ActionMoreProps = {
     deletable: boolean
     editable: boolean
@@ -96,6 +101,7 @@ type ActionMoreProps = {
     shareable: boolean
     clonable: boolean
     model: BaseListModel
+    ExtraAction?: React.ComponentType<ExtraActionProps>
     onShowDetailsClick: () => void
     onOpenSharingClick: () => void
     onTranslateClick: () => void
@@ -108,6 +114,7 @@ export const ActionMore = ({
     shareable,
     clonable,
     model,
+    ExtraAction,
     onOpenSharingClick,
     onShowDetailsClick,
     onTranslateClick,
@@ -237,6 +244,12 @@ export const ActionMore = ({
                                     onTranslateClick()
                                     setOpen(false)
                                 }}
+                            />
+                        )}
+                        {ExtraAction && (
+                            <ExtraAction
+                                model={model}
+                                onClose={() => setOpen(false)}
                             />
                         )}
                         <TooltipWrapper

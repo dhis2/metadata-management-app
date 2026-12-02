@@ -13,6 +13,7 @@ import { DefaultDetailsPanelContent, DetailsPanel } from './detailsPanel'
 import { FilterWrapper } from './filters/FilterWrapper'
 import { DefaultListActions } from './listActions'
 import { DefaultListActionProps } from './listActions/DefaultListActions'
+import { ExtraActionProps } from './listActions/SectionListActions'
 import { useModelListView } from './listView'
 import { ModelValue } from './modelValue/ModelValue'
 import { SectionList } from './SectionList'
@@ -35,6 +36,7 @@ type SectionListWrapperProps = {
     ActionsComponent?: React.ComponentType<DefaultListActionProps>
     ToolbarComponent?: React.ComponentType<DefaultToolbarProps>
     isRowClickable?: (model: BaseListModel) => boolean
+    ExtraAction?: React.ComponentType<ExtraActionProps>
 }
 export const DefaultSectionListMessage = ({
     error,
@@ -62,6 +64,7 @@ export const SectionListWrapper = ({
     ActionsComponent,
     ToolbarComponent,
     isRowClickable = canEditModel,
+    ExtraAction,
 }: SectionListWrapperProps) => {
     const { columns: headerColumns } = useModelListView()
     const schema = useSchemaFromHandle()
@@ -145,6 +148,7 @@ export const SectionListWrapper = ({
                     refetch()
                 },
                 onOpenTranslationClick: setTranslationDialogModel,
+                ExtraAction: ExtraAction,
             }
             return ActionsComponent !== undefined ? (
                 <ActionsComponent {...actionsProps} />
