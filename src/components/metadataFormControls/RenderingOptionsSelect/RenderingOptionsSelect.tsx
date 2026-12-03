@@ -1,20 +1,26 @@
-import { SingleSelectFieldFF } from '@dhis2/ui'
+import {
+    SingleSelectField,
+    SingleSelectFieldFF,
+    SingleSelectOption,
+} from '@dhis2/ui'
 import { useQuery } from '@tanstack/react-query'
-import React from 'react'
+import React, { useMemo } from 'react'
 import { Field as FieldRFF, FieldRenderProps } from 'react-final-form'
 import { getConstantTranslation, useBoundResourceQueryFn } from '../../../lib'
 
-type RenderingOptionsResponse = {
+export type RenderingOptionsResponse = {
     renderingTypes: string[]
     hasOptionSet: boolean
     valueType?: string
     clazz: string
 }[]
 
+type Device = 'MOBILE' | 'DESKTOP'
+
 type RenderingOptionsSelectProps = {
     fieldName: string
     index: number
-    device: 'MOBILE' | 'DESKTOP'
+    device: Device
     valueType: string
     hasOptionSet: boolean
     required?: boolean
@@ -115,6 +121,145 @@ const nonSupportedRenderingOptionsWhenOptionSet: Record<
     OPTION_SET: { MOBILE: ['SPINNER', 'ICON'], DESKTOP: ['SPINNER', 'ICON'] },
 }
 
+export type RenderingOptionsClass =
+    | 'programstagedataelement'
+    | 'programtrackedentityattribute'
+
+type SelectOption = { value: string; label: string }
+
+export const useRenderingOptionsQuery = () => {
+    const queryFn = useBoundResourceQueryFn()
+    return useQuery({
+        queryKey: [
+            {
+                resource: 'staticConfiguration/renderingOptions',
+            },
+        ],
+        queryFn: queryFn<RenderingOptionsResponse>,
+    })
+}
+
+export const getOptionsFromData = ({
+    data,
+    classLookup,
+    device,
+    valueType,
+    hasOptionSet,
+}: {
+    data: RenderingOptionsResponse | undefined
+    classLookup: RenderingOptionsClass
+    device: Device
+    valueType: string
+    hasOptionSet: boolean
+}): SelectOption[] => {
+    const nonSupported = hasOptionSet
+        ? (valueType
+              ? nonSupportedRenderingOptionsWhenOptionSet[valueType]?.[device]
+              : nonSupportedRenderingOptionsWhenOptionSet.OPTION_SET[device]) ??
+          []
+        : nonSupportedRenderingOptions[valueType]?.[device] ?? []
+
+    return (
+        data
+            ?.filter((ro) =>
+                hasOptionSet ? ro.hasOptionSet : ro.valueType === valueType
+            )
+            ?.find((ro) => ro.clazz.toLowerCase().includes(classLookup))
+            ?.renderingTypes.map((rt) => ({
+                value: rt,
+                label: getConstantTranslation(rt),
+            }))
+            ?.filter((rt) => !nonSupported.includes(rt.value)) ?? []
+    )
+}
+
+const getSelectOptions = ({
+    data,
+    optionsFromData,
+    value,
+}: {
+    data: RenderingOptionsResponse | undefined
+    optionsFromData: SelectOption[]
+    value: string | undefined
+}): SelectOption[] => {
+    const selectedOptions =
+        value &&
+        (!data ||
+            data.length === 0 ||
+            !optionsFromData.some((o) => o.value === value))
+            ? [{ value, label: getConstantTranslation(value) }]
+            : []
+
+    const defaultOptions =
+        optionsFromData.length > 0 || selectedOptions.length
+            ? []
+            : [{ value: 'DEFAULT', label: getConstantTranslation('DEFAULT') }]
+
+    return [...defaultOptions, ...selectedOptions, ...optionsFromData]
+}
+
+type ControlledRenderingOptionsSelectProps = {
+    value: string | undefined
+    onChange: (value: string) => void
+    data: RenderingOptionsResponse | undefined
+    loading: boolean
+    classLookup: RenderingOptionsClass
+    device: Device
+    valueType: string
+    hasOptionSet: boolean
+    required?: boolean
+}
+
+export const ControlledRenderingOptionsSelect = React.memo(
+    function ControlledRenderingOptionsSelect({
+        value,
+        onChange,
+        data,
+        loading,
+        classLookup,
+        device,
+        valueType,
+        hasOptionSet,
+        required = false,
+    }: ControlledRenderingOptionsSelectProps) {
+        const options = useMemo(
+            () =>
+                getSelectOptions({
+                    value,
+                    data,
+                    optionsFromData: getOptionsFromData({
+                        data,
+                        classLookup,
+                        device,
+                        valueType,
+                        hasOptionSet,
+                    }),
+                }),
+            [value, data, classLookup, device, valueType, hasOptionSet]
+        )
+
+        return (
+            <SingleSelectField
+                inputWidth={'150px'}
+                loading={loading}
+                required={required}
+                selected={
+                    options.some((o) => o.value === value) ? value : undefined
+                }
+                onChange={({ selected }) => onChange(selected)}
+            >
+                {options.map((o) => (
+                    <SingleSelectOption
+                        key={o.value}
+                        value={o.value}
+                        label={o.label}
+                    />
+                ))}
+            </SingleSelectField>
+        )
+    }
+)
+
 export const RenderingOptionsSelect = ({
     fieldName,
     index,
@@ -123,108 +268,39 @@ export const RenderingOptionsSelect = ({
     hasOptionSet,
     required = false,
 }: RenderingOptionsSelectProps) => {
-    const queryFn = useBoundResourceQueryFn()
-
-    const classLookup =
+    const classLookup: RenderingOptionsClass =
         fieldName === 'programStageDataElements'
             ? 'programstagedataelement'
             : 'programtrackedentityattribute'
 
-    const { data, isLoading } = useQuery({
-        queryKey: [
-            {
-                resource: 'staticConfiguration/renderingOptions',
-            },
-        ],
-        queryFn: queryFn<RenderingOptionsResponse>,
+    const { data, isLoading } = useRenderingOptionsQuery()
+
+    const optionsFromData = getOptionsFromData({
+        data,
+        classLookup,
+        device,
+        valueType,
+        hasOptionSet,
     })
-
-    const getOptionsFromData = () => {
-        if (hasOptionSet) {
-            const nonSupported =
-                (valueType
-                    ? nonSupportedRenderingOptionsWhenOptionSet[valueType]?.[
-                          device
-                      ]
-                    : nonSupportedRenderingOptionsWhenOptionSet.OPTION_SET[
-                          device
-                      ]) ?? []
-            return (
-                data
-                    ?.filter((ro) => ro.hasOptionSet)
-                    ?.find((ro) => ro.clazz.toLowerCase().includes(classLookup))
-                    ?.renderingTypes.map((rt) => ({
-                        value: rt,
-                        label: getConstantTranslation(rt),
-                    }))
-                    ?.filter((rt) => !nonSupported.includes(rt.value)) ?? []
-            )
-        } else {
-            const nonSupported =
-                nonSupportedRenderingOptions[valueType]?.[device] ?? []
-            return (
-                data
-                    ?.filter((ro) => ro.valueType === valueType)
-                    ?.find((ro) => ro.clazz.toLowerCase().includes(classLookup))
-                    ?.renderingTypes.map((rt) => ({
-                        value: rt,
-                        label: getConstantTranslation(rt),
-                    }))
-                    ?.filter((rt) => !nonSupported.includes(rt.value)) ?? []
-            )
-        }
-    }
-
-    const optionsFromData = getOptionsFromData()
 
     return (
         <FieldRFF<string | undefined>
             inputWidth="100px"
             defaultValue={'DEFAULT'}
             name={`${fieldName}[${index}].renderType.${device}.type`}
-            render={(props: FieldRenderProps<string | undefined>) => {
-                const selectedOptions =
-                    props.input.value &&
-                    (!data ||
-                        data.length === 0 ||
-                        !optionsFromData.some(
-                            (o) => o.value === props.input.value
-                        ))
-                        ? [
-                              {
-                                  value: props.input.value,
-                                  label: getConstantTranslation(
-                                      props.input.value
-                                  ),
-                              },
-                          ]
-                        : []
-
-                const defaultOptions =
-                    (optionsFromData && optionsFromData.length > 0) ||
-                    selectedOptions.length
-                        ? []
-                        : [
-                              {
-                                  value: 'DEFAULT',
-                                  label: getConstantTranslation('DEFAULT'),
-                              },
-                          ]
-
-                return (
-                    <SingleSelectFieldFF
-                        {...props}
-                        inputWidth={'150px'}
-                        loading={isLoading}
-                        required={required}
-                        options={[
-                            ...defaultOptions,
-                            ...selectedOptions,
-                            ...optionsFromData,
-                        ]}
-                    />
-                )
-            }}
+            render={(props: FieldRenderProps<string | undefined>) => (
+                <SingleSelectFieldFF
+                    {...props}
+                    inputWidth={'150px'}
+                    loading={isLoading}
+                    required={required}
+                    options={getSelectOptions({
+                        data,
+                        optionsFromData,
+                        value: props.input.value,
+                    })}
+                />
+            )}
         />
     )
 }

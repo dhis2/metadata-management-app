@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
 import {
-    CheckboxFieldFF,
+    CheckboxField,
     Field,
     Table,
     TableBody,
@@ -10,15 +10,17 @@ import {
     TableRow,
 } from '@dhis2/ui'
 import React, { useCallback } from 'react'
-import { Field as FieldRFF, useField } from 'react-final-form'
+import { useField, useForm } from 'react-final-form'
 import {
+    ControlledRenderingOptionsSelect,
     ModelTransfer,
-    RenderingOptionsSelect,
+    RenderingOptionsResponse,
     SectionedFormSection,
     StandardFormSectionDescription,
     StandardFormSectionTitle,
     StandardFormSubsectionTitle,
     useNewItemFormComponent,
+    useRenderingOptionsQuery,
 } from '../../../../components'
 import css from '../../../../components/metadataFormControls/ModelTransfer/ModelTransfer.module.css'
 import { DataElement } from '../../../../types/generated'
@@ -34,9 +36,9 @@ type ProgramStageDataElementFormValue = {
     allowFutureDate: boolean
     skipAnalytics: boolean
     skipSynchronization: boolean
-    renderType: {
-        MOBILE: { type: string }
-        DESKTOP: { type: string }
+    renderType?: {
+        MOBILE?: { type: string }
+        DESKTOP?: { type: string }
     }
 }
 
@@ -50,6 +52,97 @@ const defaultRenderType = {
     MOBILE: { type: 'DEFAULT' },
     DESKTOP: { type: 'DEFAULT' },
 }
+
+type BooleanPsdeProperty =
+    | 'compulsory'
+    | 'displayInReports'
+    | 'skipAnalytics'
+    | 'skipSynchronization'
+    | 'allowFutureDate'
+
+type Device = 'DESKTOP' | 'MOBILE'
+
+/*
+ * Each row is a memoized controlled component writing with
+ * form.change. Dirty tracking still works because the parent
+ * programStageDataElements field is registered (and patched as a whole)
+ */
+const StageDataElementRow = React.memo(function StageDataElementRow({
+    psde,
+    index,
+    fieldName,
+    showAllowFutureDate,
+    renderingOptions,
+    renderingOptionsLoading,
+}: {
+    psde: ProgramStageDataElementFormValue
+    index: number
+    fieldName: string
+    showAllowFutureDate: boolean
+    renderingOptions: RenderingOptionsResponse | undefined
+    renderingOptionsLoading: boolean
+}) {
+    const form = useForm()
+    const valueType = getValueType(psde)
+    const hasOptionSet = !!getOptionSet(psde)
+    const rowPath = `${fieldName}[${index}]`
+    const isDateType = valueType === 'DATE'
+
+    const onCheckboxChange =
+        (key: BooleanPsdeProperty) => (payload: { checked: boolean }) =>
+            form.change(`${rowPath}.${key}`, payload.checked)
+
+    const onRenderTypeChange = (device: Device) => (value: string) =>
+        form.change(`${rowPath}.renderType`, {
+            DESKTOP: { type: psde.renderType?.DESKTOP?.type ?? 'DEFAULT' },
+            MOBILE: { type: psde.renderType?.MOBILE?.type ?? 'DEFAULT' },
+            [device]: { type: value },
+        })
+
+    const renderBooleanCell = (
+        property: BooleanPsdeProperty,
+        disabled = false
+    ) => (
+        <TableCell>
+            <CheckboxField
+                name={`${rowPath}.${property}`}
+                checked={!!psde[property]}
+                disabled={disabled}
+                onChange={onCheckboxChange(property)}
+            />
+        </TableCell>
+    )
+
+    const renderRenderTypeCell = (device: Device) => (
+        <TableCell>
+            <ControlledRenderingOptionsSelect
+                data={renderingOptions}
+                loading={renderingOptionsLoading}
+                classLookup="programstagedataelement"
+                device={device}
+                valueType={valueType}
+                hasOptionSet={hasOptionSet}
+                value={psde.renderType?.[device]?.type ?? 'DEFAULT'}
+                onChange={onRenderTypeChange(device)}
+                required
+            />
+        </TableCell>
+    )
+
+    return (
+        <TableRow>
+            <TableCell>{psde.dataElement.displayName}</TableCell>
+            {renderBooleanCell('compulsory')}
+            {renderBooleanCell('displayInReports')}
+            {renderBooleanCell('skipAnalytics')}
+            {renderBooleanCell('skipSynchronization')}
+            {showAllowFutureDate &&
+                renderBooleanCell('allowFutureDate', !isDateType)}
+            {renderRenderTypeCell('DESKTOP')}
+            {renderRenderTypeCell('MOBILE')}
+        </TableRow>
+    )
+})
 
 export const StageDataFormContents = React.memo(function StageDataFormContents({
     name,
@@ -78,6 +171,9 @@ export const StageDataFormContents = React.memo(function StageDataFormContents({
     const NewItemForm = useNewItemFormComponent(
         isTrackerProgram ? undefined : loadDataElementForm
     )
+
+    const { data: renderingOptions, isLoading: renderingOptionsLoading } =
+        useRenderingOptionsQuery()
 
     const stageHasDateDataElements = input.value.some(
         (psde) => getValueType(psde) === 'DATE'
@@ -227,86 +323,19 @@ export const StageDataFormContents = React.memo(function StageDataFormContents({
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {input.value.map((dataElement, index) => {
-                            const dataElementId = dataElement.dataElement.id
-                            const isDateType =
-                                getValueType(dataElement) === 'DATE'
-                            const rowKey = dataElement.id || dataElementId
-
-                            return (
-                                <TableRow key={rowKey}>
-                                    <TableCell>
-                                        {dataElement.dataElement.displayName}
-                                    </TableCell>
-                                    <TableCell>
-                                        <FieldRFF
-                                            component={CheckboxFieldFF}
-                                            name={`${fieldName}[${index}].compulsory`}
-                                            type="checkbox"
-                                        />
-                                    </TableCell>
-                                    <TableCell>
-                                        <FieldRFF
-                                            component={CheckboxFieldFF}
-                                            name={`${fieldName}[${index}].displayInReports`}
-                                            type="checkbox"
-                                        />
-                                    </TableCell>
-                                    <TableCell>
-                                        <FieldRFF
-                                            component={CheckboxFieldFF}
-                                            name={`${fieldName}[${index}].skipAnalytics`}
-                                            type="checkbox"
-                                        />
-                                    </TableCell>
-                                    <TableCell>
-                                        <FieldRFF
-                                            component={CheckboxFieldFF}
-                                            name={`${fieldName}[${index}].skipSynchronization`}
-                                            type="checkbox"
-                                        />
-                                    </TableCell>
-                                    {stageHasDateDataElements && (
-                                        <TableCell>
-                                            <FieldRFF
-                                                component={CheckboxFieldFF}
-                                                name={`${fieldName}[${index}].allowFutureDate`}
-                                                type="checkbox"
-                                                disabled={!isDateType}
-                                            />
-                                        </TableCell>
-                                    )}
-                                    <TableCell>
-                                        <RenderingOptionsSelect
-                                            fieldName={fieldName}
-                                            index={index}
-                                            device="DESKTOP"
-                                            valueType={getValueType(
-                                                dataElement
-                                            )}
-                                            required
-                                            hasOptionSet={
-                                                !!getOptionSet(dataElement)
-                                            }
-                                        />
-                                    </TableCell>
-                                    <TableCell>
-                                        <RenderingOptionsSelect
-                                            fieldName={fieldName}
-                                            index={index}
-                                            device="MOBILE"
-                                            valueType={getValueType(
-                                                dataElement
-                                            )}
-                                            required
-                                            hasOptionSet={
-                                                !!getOptionSet(dataElement)
-                                            }
-                                        />
-                                    </TableCell>
-                                </TableRow>
-                            )
-                        })}
+                        {input.value.map((psde, index) => (
+                            <StageDataElementRow
+                                key={psde.id || psde.dataElement.id}
+                                psde={psde}
+                                index={index}
+                                fieldName={fieldName}
+                                showAllowFutureDate={stageHasDateDataElements}
+                                renderingOptions={renderingOptions}
+                                renderingOptionsLoading={
+                                    renderingOptionsLoading
+                                }
+                            />
+                        ))}
                     </TableBody>
                 </Table>
             </div>
