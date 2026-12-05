@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Jiří Podhorecký <jirka.p@volny.cz>, 2026\n"
 "Language-Team: Czech (https://app.transifex.com/hisp-uio/teams/100509/cs/)\n"
@@ -4249,6 +4249,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "Zeměpisná délka"
 
+msgid "Latitude"
+msgstr "Zeměpisná šířka"
+
 msgid "{{type}} coordinates are not editable"
 msgstr "{{type}} souřadnice nelze upravovat"
 
@@ -4326,11 +4329,9 @@ msgid "Must be a valid url"
 msgstr "Musí to být platná url adresa"
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
-"Zeměpisná délka by se měla pohybovat mezi -90 a 90. Zeměpisná šířka by měla "
-"být mezi -180 a 180"
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
 msgstr ""
@@ -4338,12 +4339,9 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
-"Organizační jednotka byla úspěšně uložena, ale došlo k problému při ukládání ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' a '\n"
-"                        )}"
 
 msgid "Add a unit inside"
 msgstr ""
@@ -5304,14 +5302,14 @@ msgstr "Atribut trasované entity k zobrazení chyby vedle"
 msgid "Static text"
 msgstr "Statický text"
 
-msgid "Expression to evaluate and display after static text."
-msgstr ""
+msgid "Expression to evaluate and display after static text"
+msgstr "Výraz k vyhodnocení a zobrazení po statickém textu"
 
 msgid "Key label"
 msgstr "Štítek klíče"
 
-msgid "Expression to evaluate and display as value."
-msgstr ""
+msgid "Expression to evaluate and display as value"
+msgstr "Výraz k vyhodnocení a zobrazení jako hodnoty"
 
 msgid "Data element to hide"
 msgstr "Datový prvek ke skrytí"
@@ -5331,7 +5329,13 @@ msgstr "Skupina možností ke skrytí"
 msgid "Program rule variable for scheduled date"
 msgstr ""
 
-msgid "Date to send message."
+msgid "Date to send message"
+msgstr "Datum odeslání zprávy"
+
+msgid "Data element to make mandatory"
+msgstr "Datový prvek, který je povinný"
+
+msgid "Tracked entity attribute to make mandatory"
 msgstr ""
 
 msgid "Option group to show"
@@ -5358,8 +5362,8 @@ msgstr "Skrýt možnost"
 msgid "Hide option group"
 msgstr "Skrýt skupinu možností"
 
-msgid "Hide program stage"
-msgstr "Skrýt programovou fázi"
+msgid "Prevent adding new events to stage"
+msgstr "Zabránit přidávání nových událostí do fáze"
 
 msgid "Hide section"
 msgstr "Skrýt sekci"
@@ -5373,8 +5377,8 @@ msgstr "Naplánovat zprávu"
 msgid "Send message"
 msgstr "Poslat zprávu"
 
-msgid "Set mandatory field"
-msgstr ""
+msgid "Make field mandatory"
+msgstr "Pole označte jako povinné"
 
 msgid "Show error"
 msgstr "Zobrazit chybu"
@@ -5455,13 +5459,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"

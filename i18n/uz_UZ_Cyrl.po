@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Khurshid Ibatov <x.ibatov@dtsj.uz>, 2026\n"
 "Language-Team: Uzbek (Cyrillic) (https://app.transifex.com/hisp-uio/teams/100509/uz@Cyrl/)\n"
@@ -4210,6 +4210,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "Узунлик"
 
+msgid "Latitude"
+msgstr "Кенглик"
+
 msgid "{{type}} coordinates are not editable"
 msgstr ""
 
@@ -4285,8 +4288,8 @@ msgid "Must be a valid url"
 msgstr ""
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
@@ -4294,8 +4297,8 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
 
 msgid "Add a unit inside"
@@ -5201,14 +5204,14 @@ msgstr "Ёнида хатоси кўрсатиладиган кузатувда�
 msgid "Static text"
 msgstr "Статик матн"
 
-msgid "Expression to evaluate and display after static text."
-msgstr ""
+msgid "Expression to evaluate and display after static text"
+msgstr "Статик матнни баҳолаш ва кейин кўрсатиш учун ифода"
 
 msgid "Key label"
 msgstr "Асосий ёрлиқ"
 
-msgid "Expression to evaluate and display as value."
-msgstr ""
+msgid "Expression to evaluate and display as value"
+msgstr "Қиймат сифатида баҳолаш ва кўрсатиш учун ифода"
 
 msgid "Data element to hide"
 msgstr "Маълумотлар элементи беркитиш учун"
@@ -5228,8 +5231,14 @@ msgstr "Вариант гуруҳи беркитиш учун"
 msgid "Program rule variable for scheduled date"
 msgstr ""
 
-msgid "Date to send message."
-msgstr ""
+msgid "Date to send message"
+msgstr "Хабар юбориладиган сана"
+
+msgid "Data element to make mandatory"
+msgstr "Маълумотлар элементини мажбурий қилиш"
+
+msgid "Tracked entity attribute to make mandatory"
+msgstr "Кузатувдаги объект атрибутини мажбурий қилиш"
 
 msgid "Option group to show"
 msgstr "Вариант гуруҳи кўрсатиш учун"
@@ -5255,8 +5264,8 @@ msgstr "Вариантни беркитиш"
 msgid "Hide option group"
 msgstr "Вариантлар гуруҳини беркитиш"
 
-msgid "Hide program stage"
-msgstr "Дастур босқичини беркитиш"
+msgid "Prevent adding new events to stage"
+msgstr "Босқичда янги ҳолатлар қўшилиши олдини олиш"
 
 msgid "Hide section"
 msgstr "Беркитилган секция"
@@ -5270,8 +5279,8 @@ msgstr "Хабарни режалашириш"
 msgid "Send message"
 msgstr "Хабар юбориш"
 
-msgid "Set mandatory field"
-msgstr ""
+msgid "Make field mandatory"
+msgstr "Ушбу майдонни мажбурий қилинг"
 
 msgid "Show error"
 msgstr "Хатони кўрсатиш"
@@ -5352,13 +5361,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"

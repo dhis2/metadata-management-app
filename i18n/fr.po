@@ -8,22 +8,22 @@
 # Karoline Tufte Lien <karoline@dhis2.org>, 2026
 # Elise Desailly, 2026
 # Djibril Dione <dione.djibril@gmail.com>, 2026
-# Yayra Gomado <ygomado@hispwca.org>, 2026
-# Edem Kossi <ekossi@hispwca.org>, 2026
 # Cyrille Kabrane, 2026
 # Gabriela Rodriguez <grodriguezcoronado@gmail.com>, 2026
 # Yao Selom SAKA (HISP WCA) <ysaka@hispwca.org>, 2026
 # a270031086f2a0d3514bc0cb507b48f6, 2026
-# Philip Larsen Donnelly, 2026
 # Viktor Varland <viktor@dhis2.org>, 2026
+# Edem Kossi <ekossi@hispwca.org>, 2026
+# Philip Larsen Donnelly, 2026
 # Esther Tokouli, 2026
+# Yayra Gomado <ygomado@hispwca.org>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
-"Last-Translator: Esther Tokouli, 2026\n"
+"Last-Translator: Yayra Gomado <ygomado@hispwca.org>, 2026\n"
 "Language-Team: French (https://app.transifex.com/hisp-uio/teams/100509/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -4535,6 +4535,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "Longitude"
 
+msgid "Latitude"
+msgstr "Latitude"
+
 msgid "{{type}} coordinates are not editable"
 msgstr "Les coordonnées {{type}} ne sont pas éditables"
 
@@ -4612,11 +4615,9 @@ msgid "Must be a valid url"
 msgstr "L'url doit être valide"
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
-"La longitude doit se située entre -90 et 90. La latitude doit se située "
-"entre -180 et 180"
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
 msgstr ""
@@ -4625,12 +4626,9 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
-"L'unité d'organisation a été enregistrée avec succès mais une erreur s'est produite ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and'\n"
-"                        )}"
 
 msgid "Add a unit inside"
 msgstr "Ajouter une unité à l'intérieur"
@@ -5721,14 +5719,14 @@ msgstr "Attribut d'entité suivie pour afficher l'erreur à côté de"
 msgid "Static text"
 msgstr "Texte statique"
 
-msgid "Expression to evaluate and display after static text."
-msgstr "Expression à évaluer et à afficher après un texte statique."
+msgid "Expression to evaluate and display after static text"
+msgstr "Expression à évaluer et à afficher après un texte statique"
 
 msgid "Key label"
 msgstr "Étiquette de clé"
 
-msgid "Expression to evaluate and display as value."
-msgstr "Expression à évaluer et à afficher comme valeur."
+msgid "Expression to evaluate and display as value"
+msgstr "Expression à évaluer et à afficher comme valeur"
 
 msgid "Data element to hide"
 msgstr "Élément de données à masquer"
@@ -5748,8 +5746,14 @@ msgstr "Groupe d'options à masquer"
 msgid "Program rule variable for scheduled date"
 msgstr "Variable de règle de programme pour la date planifiée"
 
-msgid "Date to send message."
-msgstr "Date d'envoi du message."
+msgid "Date to send message"
+msgstr "Date d'envoi du message"
+
+msgid "Data element to make mandatory"
+msgstr "Élément de données à rendre obligatoire"
+
+msgid "Tracked entity attribute to make mandatory"
+msgstr ""
 
 msgid "Option group to show"
 msgstr "Groupe d'options à afficher"
@@ -5775,8 +5779,8 @@ msgstr "Masquer l'option"
 msgid "Hide option group"
 msgstr "Masquer le groupe d'options"
 
-msgid "Hide program stage"
-msgstr "Masquer l'étape du programme"
+msgid "Prevent adding new events to stage"
+msgstr "Empêcher l'ajout de nouveaux événements au stade"
 
 msgid "Hide section"
 msgstr "Masquer la section"
@@ -5790,8 +5794,8 @@ msgstr "Planifier un message"
 msgid "Send message"
 msgstr "Envoyer un message"
 
-msgid "Set mandatory field"
-msgstr ""
+msgid "Make field mandatory"
+msgstr "Rendre le champ obligatoire"
 
 msgid "Show error"
 msgstr "Afficher l'erreur"
@@ -5878,13 +5882,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"
