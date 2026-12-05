@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Viktor Varland <viktor@dhis2.org>, 2026\n"
 "Language-Team: Arabic (https://app.transifex.com/hisp-uio/teams/100509/ar/)\n"
@@ -4209,6 +4209,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "خط الطول"
 
+msgid "Latitude"
+msgstr "خط العرض"
+
 msgid "{{type}} coordinates are not editable"
 msgstr ""
 
@@ -4284,8 +4287,8 @@ msgid "Must be a valid url"
 msgstr ""
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
@@ -4293,8 +4296,8 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
 
 msgid "Add a unit inside"
@@ -5191,14 +5194,14 @@ msgstr "Tracked entity attribute to display error next to"
 msgid "Static text"
 msgstr "Static text"
 
-msgid "Expression to evaluate and display after static text."
-msgstr ""
+msgid "Expression to evaluate and display after static text"
+msgstr "Expression to evaluate and display after static text"
 
 msgid "Key label"
 msgstr "Key label"
 
-msgid "Expression to evaluate and display as value."
-msgstr ""
+msgid "Expression to evaluate and display as value"
+msgstr "Expression to evaluate and display as value"
 
 msgid "Data element to hide"
 msgstr "Data element to hide"
@@ -5218,7 +5221,13 @@ msgstr "مجموعة الخيارات المراد إخفاءها"
 msgid "Program rule variable for scheduled date"
 msgstr ""
 
-msgid "Date to send message."
+msgid "Date to send message"
+msgstr "تاريخ إرسال الرسالة"
+
+msgid "Data element to make mandatory"
+msgstr "Data element to make mandatory"
+
+msgid "Tracked entity attribute to make mandatory"
 msgstr ""
 
 msgid "Option group to show"
@@ -5245,8 +5254,8 @@ msgstr "إخفاء الخيار"
 msgid "Hide option group"
 msgstr "إخفاء مجموعة الخيارات"
 
-msgid "Hide program stage"
-msgstr "إخفاء مرحلة البرنامج"
+msgid "Prevent adding new events to stage"
+msgstr ""
 
 msgid "Hide section"
 msgstr "إخفاء القسم"
@@ -5260,8 +5269,8 @@ msgstr "جدولة رسالة"
 msgid "Send message"
 msgstr "إرسال رسالة"
 
-msgid "Set mandatory field"
-msgstr ""
+msgid "Make field mandatory"
+msgstr "إجعل الحقل إلزامي"
 
 msgid "Show error"
 msgstr "إظهار خطأ"
@@ -5342,13 +5351,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"

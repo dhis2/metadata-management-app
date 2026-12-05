@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Viktor Varland <viktor@dhis2.org>, 2026\n"
 "Language-Team: Urdu (https://app.transifex.com/hisp-uio/teams/100509/ur/)\n"
@@ -4206,6 +4206,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "لمبائی"
 
+msgid "Latitude"
+msgstr "طول"
+
 msgid "{{type}} coordinates are not editable"
 msgstr ""
 
@@ -4281,8 +4284,8 @@ msgid "Must be a valid url"
 msgstr ""
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
@@ -4290,8 +4293,8 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
 
 msgid "Add a unit inside"
@@ -5192,14 +5195,14 @@ msgstr "اگلے غلطی کو ظاہر کرنے کے لئے ٹریک کردہ �
 msgid "Static text"
 msgstr "جامد متن"
 
-msgid "Expression to evaluate and display after static text."
-msgstr ""
+msgid "Expression to evaluate and display after static text"
+msgstr "جامد متن کے بعد تشخیص اور ڈسپلے کرنے کا اظہار"
 
 msgid "Key label"
 msgstr "کلیدی لیبل"
 
-msgid "Expression to evaluate and display as value."
-msgstr ""
+msgid "Expression to evaluate and display as value"
+msgstr "قدر کے طور پر اندازہ اور نمائش کرنے کا اظہار"
 
 msgid "Data element to hide"
 msgstr "چھپانے کے لئے ڈیٹا عنصر"
@@ -5219,8 +5222,14 @@ msgstr ""
 msgid "Program rule variable for scheduled date"
 msgstr ""
 
-msgid "Date to send message."
+msgid "Date to send message"
 msgstr ""
+
+msgid "Data element to make mandatory"
+msgstr "لازمی طور پر ڈیٹا عنصر"
+
+msgid "Tracked entity attribute to make mandatory"
+msgstr "لازمی بنانے کے لئے ٹریک کردہ ادارے خاصیت"
 
 msgid "Option group to show"
 msgstr ""
@@ -5246,8 +5255,8 @@ msgstr ""
 msgid "Hide option group"
 msgstr ""
 
-msgid "Hide program stage"
-msgstr "پروگرام کے مرحلے کو چھپائیں"
+msgid "Prevent adding new events to stage"
+msgstr ""
 
 msgid "Hide section"
 msgstr "سیکشن چھپائیں"
@@ -5261,8 +5270,8 @@ msgstr ""
 msgid "Send message"
 msgstr "پیغام بھیجیں"
 
-msgid "Set mandatory field"
-msgstr ""
+msgid "Make field mandatory"
+msgstr "میدان لازمی بنائیں"
 
 msgid "Show error"
 msgstr "غلطی دکھائیں"
@@ -5343,13 +5352,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"

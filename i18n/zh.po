@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: easylin <lin_xd@126.com>, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/hisp-uio/teams/100509/zh/)\n"
@@ -4257,6 +4257,9 @@ msgstr "移动组织单位时出现错误：{{orgUnitNames}}"
 msgid "Longitude"
 msgstr "经度"
 
+msgid "Latitude"
+msgstr "维度"
+
 msgid "{{type}} coordinates are not editable"
 msgstr "{{type}} 坐标不可编辑"
 
@@ -4332,21 +4335,18 @@ msgid "Must be a valid url"
 msgstr "必须是有效的网址"
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
-msgstr "经度应在 -90 和 90 之间。纬度应在 -180 和 180 之间"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
+msgstr ""
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
 msgstr "父组织单位不能是其自身或其后代。"
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
-"组织单位已成功保存，但在保存 ${fieldToSaveSeparatelyErrors.join(\n"
-"                            和\n"
-"                        )}"
 
 msgid "Add a unit inside"
 msgstr "在内部增加一个单元"
@@ -5231,14 +5231,14 @@ msgstr "紧挨着显示错误信息的跟踪实体属性"
 msgid "Static text"
 msgstr "静态文本"
 
-msgid "Expression to evaluate and display after static text."
-msgstr "在静态文本后评估和显示的表达式。"
+msgid "Expression to evaluate and display after static text"
+msgstr "在静态文本后进行评估和显示的表达式"
 
 msgid "Key label"
 msgstr "键标签"
 
-msgid "Expression to evaluate and display as value."
-msgstr "要求值并显示为值的表达式。"
+msgid "Expression to evaluate and display as value"
+msgstr "Expression to evaluate and display as value"
 
 msgid "Data element to hide"
 msgstr "隐藏的数据元"
@@ -5258,8 +5258,14 @@ msgstr "隐藏的选项组"
 msgid "Program rule variable for scheduled date"
 msgstr "调度日期对应的项目规则变量"
 
-msgid "Date to send message."
-msgstr "发送信息的日期。"
+msgid "Date to send message"
+msgstr "发送消息的日期"
+
+msgid "Data element to make mandatory"
+msgstr "Data element to make mandatory"
+
+msgid "Tracked entity attribute to make mandatory"
+msgstr "跟踪实体属性以强制性"
 
 msgid "Option group to show"
 msgstr "显示的选项组"
@@ -5285,8 +5291,8 @@ msgstr "隐藏选项"
 msgid "Hide option group"
 msgstr "隐藏选项组"
 
-msgid "Hide program stage"
-msgstr "隐藏项目阶段"
+msgid "Prevent adding new events to stage"
+msgstr "防止向舞台添加新事件"
 
 msgid "Hide section"
 msgstr "隐藏分段"
@@ -5300,8 +5306,8 @@ msgstr "调度信息"
 msgid "Send message"
 msgstr "发生信息"
 
-msgid "Set mandatory field"
-msgstr "设置必填字段"
+msgid "Make field mandatory"
+msgstr "强制字段"
 
 msgid "Show error"
 msgstr "显示错误"
@@ -5382,14 +5388,14 @@ msgstr "显示键值对：{{content}} on{{location}}"
 msgid "Hide field: {{target}}"
 msgstr "隐藏字段：{{target}}"
 
-msgid "Set mandatory field: {{target}}"
-msgstr "设置必填字段：{{target}}"
+msgid "Make field mandatory: {{target}}"
+msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr "隐藏部分：{{section}}"
 
-msgid "Hide program stage: {{stage}}"
-msgstr "隐藏程序阶段：{{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
+msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"
 msgstr "分配：{{data}} 到字段{{target}}"
