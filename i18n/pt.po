@@ -6,25 +6,25 @@
 # António Fernando Macaringue, 2026
 # David Mondlane, 2026
 # Shelsea Chumaio, 2026
-# Gabriela Rodriguez <grodriguezcoronado@gmail.com>, 2026
 # David Júnior <davidjr.mondlane@gmail.com>, 2026
 # Fernando Domingos Inacio <nando.inaciio1996@gmail.com>, 2026
 # Mozafar Haider, 2026
 # Carlos Macaneta, 2026
 # Edson Nhancale, 2026
 # Philip Larsen Donnelly, 2026
-# Ge Joao <gsimango@saudigitus.org>, 2026
 # Helton Dias, 2026
 # Sheila André <sandre@saudigitus.org>, 2026
 # Viktor Varland <viktor@dhis2.org>, 2026
 # Edvin Stava, 2026
+# Gabriela Rodriguez <grodriguezcoronado@gmail.com>, 2026
+# Ge Joao <gsimango@saudigitus.org>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
-"Last-Translator: Edvin Stava, 2026\n"
+"Last-Translator: Ge Joao <gsimango@saudigitus.org>, 2026\n"
 "Language-Team: Portuguese (https://app.transifex.com/hisp-uio/teams/100509/pt/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -4226,6 +4226,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "Longitude"
 
+msgid "Latitude"
+msgstr "Latitude"
+
 msgid "{{type}} coordinates are not editable"
 msgstr ""
 
@@ -4301,8 +4304,8 @@ msgid "Must be a valid url"
 msgstr ""
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
@@ -4310,8 +4313,8 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
 
 msgid "Add a unit inside"
@@ -5214,14 +5217,14 @@ msgstr "Atributo de entidade rastreada para exibir erro próximo a"
 msgid "Static text"
 msgstr "Texto estatico "
 
-msgid "Expression to evaluate and display after static text."
-msgstr ""
+msgid "Expression to evaluate and display after static text"
+msgstr "Expressão para avaliar e exibir após o texto estático"
 
 msgid "Key label"
 msgstr "Etiqueta chave"
 
-msgid "Expression to evaluate and display as value."
-msgstr ""
+msgid "Expression to evaluate and display as value"
+msgstr "Expressão para avaliar e exibir como valor"
 
 msgid "Data element to hide"
 msgstr "Ocultar elemento de dado "
@@ -5241,8 +5244,14 @@ msgstr "Opções de grupo para ocultar "
 msgid "Program rule variable for scheduled date"
 msgstr ""
 
-msgid "Date to send message."
-msgstr ""
+msgid "Date to send message"
+msgstr "Data para enviar mensagem "
+
+msgid "Data element to make mandatory"
+msgstr "Elemento de dados para tornar obrigatório"
+
+msgid "Tracked entity attribute to make mandatory"
+msgstr "Atributo de entidade rastreada para tornar obrigatório"
 
 msgid "Option group to show"
 msgstr "Opções de grupo para mostrar "
@@ -5268,8 +5277,8 @@ msgstr "Ocultar opções "
 msgid "Hide option group"
 msgstr "Ocultar opções de grupo"
 
-msgid "Hide program stage"
-msgstr "Ocultar estagio do programa "
+msgid "Prevent adding new events to stage"
+msgstr ""
 
 msgid "Hide section"
 msgstr "Ocultar secção "
@@ -5283,8 +5292,8 @@ msgstr "Agendar mensagem"
 msgid "Send message"
 msgstr "Enviar mensagem"
 
-msgid "Set mandatory field"
-msgstr ""
+msgid "Make field mandatory"
+msgstr "Tornar o campo obrigatorio "
 
 msgid "Show error"
 msgstr "Mostrar erros "
@@ -5365,13 +5374,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"
