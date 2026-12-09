@@ -149,6 +149,16 @@ describe('Data elements form tests', () => {
                 screen
             )
         })
+        it('should show field labels in the validation error notice', async () => {
+            const { screen } = await renderForm()
+            await uiActions.submitForm(screen)
+            const notice = await screen.findByText('Validation errors')
+            const noticeBox = notice.closest(
+                '[data-test="dhis2-uicore-noticebox"]'
+            )
+            expect(noticeBox).toHaveTextContent('Aggregation type:')
+            expect(noticeBox).not.toHaveTextContent('aggregationType:')
+        })
         it('should show an error if name field is too long', async () => {
             const { screen } = await renderForm()
             const longText = randomLongString(231)
