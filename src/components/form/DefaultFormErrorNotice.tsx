@@ -210,11 +210,13 @@ const getFieldLabelsBestEffort = () => {
 
     // For UI components that do not set `htmlFor` on their label
     document
-        .querySelectorAll(`[data-test^="${FORM_FIELD_DATA_TEST_PREFIX}"]`)
+        .querySelectorAll<HTMLElement>(
+            `[data-test^="${FORM_FIELD_DATA_TEST_PREFIX}"]`
+        )
         .forEach((wrapper) => {
-            const fieldName = wrapper
-                .getAttribute('data-test')
-                ?.slice(FORM_FIELD_DATA_TEST_PREFIX.length)
+            const fieldName = wrapper.dataset.test?.slice(
+                FORM_FIELD_DATA_TEST_PREFIX.length
+            )
             const labelElem = wrapper.querySelector('label')
             const label = labelElem && getLabelText(labelElem)
             if (fieldName && label) {
