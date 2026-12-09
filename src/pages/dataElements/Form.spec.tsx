@@ -399,6 +399,49 @@ describe('Data elements form tests', () => {
                 })
             )
         })
+        it('should clear aggregation type when switching back from a disabling value type to number', async () => {
+            const { screen } = await renderForm()
+
+            await uiActions.enterName(faker.animal.bird(), screen)
+            await uiActions.enterInputFieldValue(
+                'shortName',
+                faker.person.firstName(),
+                screen
+            )
+            await uiActions.pickRadioField('domainType', 'Aggregate', screen)
+
+            const pickValueType = async (label: string) => {
+                const field = screen.getByTestId('formfields-valueType')
+                const options = await uiActions.openSingleSelect(field, screen)
+                const option = options.find((opt) => opt.textContent === label)!
+                await userEvent.click(option)
+                await uiActions.closeSingleSelectIfOpen(field, screen)
+            }
+            const aggregationTypeInput = () =>
+                within(
+                    screen.getByTestId('formfields-aggregationType')
+                ).getByTestId('dhis2-uicore-select-input')
+
+            await pickValueType(getConstantTranslation('TEXT'))
+            await waitFor(() => {
+                expect(aggregationTypeInput()).toHaveTextContent('None')
+                expect(aggregationTypeInput()).toHaveClass('disabled')
+            })
+
+            await pickValueType(getConstantTranslation('NUMBER'))
+            await waitFor(() => {
+                expect(aggregationTypeInput()).not.toHaveClass('disabled')
+                expect(aggregationTypeInput().textContent).toBe('')
+            })
+
+            await uiActions.submitForm(screen)
+            expect(createMock).not.toHaveBeenCalled()
+            uiAssertions.expectFieldToHaveError(
+                'formfields-aggregationType',
+                'Required',
+                screen
+            )
+        })
         it('should not have multi text as a value type by default', async () => {
             const { screen } = await renderForm()
             const valueTypeOptions = await uiActions.openSingleSelect(
