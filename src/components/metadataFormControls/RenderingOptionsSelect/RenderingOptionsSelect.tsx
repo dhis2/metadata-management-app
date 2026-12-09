@@ -139,6 +139,26 @@ export const useRenderingOptionsQuery = () => {
     })
 }
 
+const getNonSupportedRenderingOptions = ({
+    device,
+    valueType,
+    hasOptionSet,
+}: {
+    device: Device
+    valueType: string
+    hasOptionSet: boolean
+}) => {
+    if (!hasOptionSet) {
+        return nonSupportedRenderingOptions[valueType]?.[device] ?? []
+    }
+    if (valueType) {
+        return (
+            nonSupportedRenderingOptionsWhenOptionSet[valueType]?.[device] ?? []
+        )
+    }
+    return nonSupportedRenderingOptionsWhenOptionSet.OPTION_SET[device] ?? []
+}
+
 export const getOptionsFromData = ({
     data,
     classLookup,
@@ -152,12 +172,11 @@ export const getOptionsFromData = ({
     valueType: string
     hasOptionSet: boolean
 }): SelectOption[] => {
-    const nonSupported = hasOptionSet
-        ? (valueType
-              ? nonSupportedRenderingOptionsWhenOptionSet[valueType]?.[device]
-              : nonSupportedRenderingOptionsWhenOptionSet.OPTION_SET[device]) ??
-          []
-        : nonSupportedRenderingOptions[valueType]?.[device] ?? []
+    const nonSupported = getNonSupportedRenderingOptions({
+        device,
+        valueType,
+        hasOptionSet,
+    })
 
     return (
         data
