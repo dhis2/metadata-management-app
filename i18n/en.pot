@@ -5,11 +5,14 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
-"PO-Revision-Date: 2026-11-04T15:18:40.722Z\n"
+"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
+"PO-Revision-Date: 2026-12-02T09:43:36.741Z\n"
 
 msgid "schemas"
 msgstr "schemas"
+
+msgid "Learn more"
+msgstr "Learn more"
 
 msgid "This page is not enabled for for the software version you are using"
 msgstr "This page is not enabled for for the software version you are using"
@@ -709,9 +712,6 @@ msgstr ""
 
 msgid "Search for organisation units"
 msgstr "Search for organisation units"
-
-msgid "Select organisation units"
-msgstr "Select organisation units"
 
 msgid ""
 "This short name is already in use. Consider updating the name to avoid a "
@@ -5216,6 +5216,28 @@ msgstr "Update analytics period boundary"
 msgid "Add a period boundary"
 msgstr "Add a period boundary"
 
+msgid "Change data source?"
+msgstr "Change data source?"
+
+msgid ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+msgstr ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+
+msgid "Continue"
+msgstr "Continue"
+
+msgid "Data source"
+msgstr "Data source"
+
+msgid "Uses data from all events within a program stage"
+msgstr "Uses data from all events within a program stage"
+
+msgid "Uses data combined from the latest events across the enrollment"
+msgstr "Uses data combined from the latest events across the enrollment"
+
 msgid "Event organisation unit default"
 msgstr "Event organisation unit default"
 
@@ -5245,15 +5267,6 @@ msgstr "Configuration"
 
 msgid "Choose the program and data types this program indicator applies to."
 msgstr "Choose the program and data types this program indicator applies to."
-
-msgid "Data source"
-msgstr "Data source"
-
-msgid "Uses data from all events within a program stage"
-msgstr "Uses data from all events within a program stage"
-
-msgid "Uses data combined from the latest events across the enrollment"
-msgstr "Uses data combined from the latest events across the enrollment"
 
 msgid "Configure the program indicator expression."
 msgstr "Configure the program indicator expression."
@@ -5680,9 +5693,6 @@ msgstr "Collect standalone events with no person or entity attached."
 
 msgid "Collect events for a person or other entity over time."
 msgstr "Collect events for a person or other entity over time."
-
-msgid "Continue"
-msgstr "Continue"
 
 msgid "Access updated successfully"
 msgstr "Access updated successfully"
