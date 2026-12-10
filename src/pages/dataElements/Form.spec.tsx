@@ -149,6 +149,16 @@ describe('Data elements form tests', () => {
                 screen
             )
         })
+        it('should show field labels in the validation error notice', async () => {
+            const { screen } = await renderForm()
+            await uiActions.submitForm(screen)
+            const notice = await screen.findByText('Validation errors')
+            const noticeBox = notice.closest(
+                '[data-test="dhis2-uicore-noticebox"]'
+            )
+            expect(noticeBox).toHaveTextContent('Aggregation type:')
+            expect(noticeBox).not.toHaveTextContent('aggregationType:')
+        })
         it('should show an error if name field is too long', async () => {
             const { screen } = await renderForm()
             const longText = randomLongString(231)
@@ -397,6 +407,49 @@ describe('Data elements form tests', () => {
                         aggregationType: 'NONE',
                     }),
                 })
+            )
+        })
+        it('should clear aggregation type when switching back from a disabling value type to number', async () => {
+            const { screen } = await renderForm()
+
+            await uiActions.enterName(faker.animal.bird(), screen)
+            await uiActions.enterInputFieldValue(
+                'shortName',
+                faker.person.firstName(),
+                screen
+            )
+            await uiActions.pickRadioField('domainType', 'Aggregate', screen)
+
+            const pickValueType = async (label: string) => {
+                const field = screen.getByTestId('formfields-valueType')
+                const options = await uiActions.openSingleSelect(field, screen)
+                const option = options.find((opt) => opt.textContent === label)!
+                await userEvent.click(option)
+                await uiActions.closeSingleSelectIfOpen(field, screen)
+            }
+            const aggregationTypeInput = () =>
+                within(
+                    screen.getByTestId('formfields-aggregationType')
+                ).getByTestId('dhis2-uicore-select-input')
+
+            await pickValueType(getConstantTranslation('TEXT'))
+            await waitFor(() => {
+                expect(aggregationTypeInput()).toHaveTextContent('None')
+                expect(aggregationTypeInput()).toHaveClass('disabled')
+            })
+
+            await pickValueType(getConstantTranslation('NUMBER'))
+            await waitFor(() => {
+                expect(aggregationTypeInput()).not.toHaveClass('disabled')
+                expect(aggregationTypeInput().textContent).toBe('')
+            })
+
+            await uiActions.submitForm(screen)
+            expect(createMock).not.toHaveBeenCalled()
+            uiAssertions.expectFieldToHaveError(
+                'formfields-aggregationType',
+                'Required',
+                screen
             )
         })
         it('should not have multi text as a value type by default', async () => {
