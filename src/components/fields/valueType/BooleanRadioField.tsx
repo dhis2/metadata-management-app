@@ -1,8 +1,8 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, Field, Radio } from '@dhis2/ui'
+import { Button, Radio } from '@dhis2/ui'
 import React from 'react'
 import { FieldRenderProps } from 'react-final-form'
-import css from './ValueTypeFields.module.css'
+import { HorizontalFieldGroup } from '../../form/helpers'
 
 type BooleanRadioFieldProps = Pick<
     FieldRenderProps<string>,
@@ -12,11 +12,6 @@ type BooleanRadioFieldProps = Pick<
     required?: boolean
 }
 
-/**
- * Yes/No field for BOOLEAN value types.
- * Value is 'true', 'false' or '' (no value). Unlike a checkbox, this allows
- * the user to distinguish between "No" and "not set", and to clear the value.
- */
 export function BooleanRadioField({
     input,
     meta,
@@ -32,38 +27,36 @@ export function BooleanRadioField({
     }
 
     return (
-        <Field
+        <HorizontalFieldGroup
             label={label}
             required={required}
             name={input.name}
             error={hasError}
             validationText={hasError ? meta.error : undefined}
         >
-            <div className={css.booleanOptions}>
-                <Radio
-                    dense
-                    name={input.name}
-                    label={i18n.t('Yes')}
-                    value="true"
-                    checked={value === 'true'}
-                    onChange={() => handleChange('true')}
-                    error={hasError}
-                />
-                <Radio
-                    dense
-                    name={input.name}
-                    label={i18n.t('No')}
-                    value="false"
-                    checked={value === 'false'}
-                    onChange={() => handleChange('false')}
-                    error={hasError}
-                />
-                {!!value && (
-                    <Button small secondary onClick={() => handleChange('')}>
-                        {i18n.t('Clear')}
-                    </Button>
-                )}
-            </div>
-        </Field>
+            <Radio
+                dense
+                name={input.name}
+                label={i18n.t('Yes')}
+                value="true"
+                checked={value === 'true'}
+                onChange={() => handleChange('true')}
+                error={hasError}
+            />
+            <Radio
+                dense
+                name={input.name}
+                label={i18n.t('No')}
+                value="false"
+                checked={value === 'false'}
+                onChange={() => handleChange('false')}
+                error={hasError}
+            />
+            {!!value && !required && (
+                <Button small secondary onClick={() => handleChange('')}>
+                    {i18n.t('Clear')}
+                </Button>
+            )}
+        </HorizontalFieldGroup>
     )
 }

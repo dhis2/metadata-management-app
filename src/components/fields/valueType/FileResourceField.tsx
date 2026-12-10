@@ -41,11 +41,6 @@ const fileToDataUrl = (file: File): Promise<string> =>
         reader.readAsDataURL(file)
     })
 
-/**
- * Upload field for FILE_RESOURCE and IMAGE value types.
- * The file is uploaded immediately to /fileResources, and the form value
- * is the UID of the created file resource.
- */
 export function FileResourceField({
     input,
     meta,
@@ -62,7 +57,6 @@ export function FileResourceField({
     const uploadedThisSession =
         upload?.status === 'done' && upload.id === value ? upload : undefined
 
-    // Look up the name of a previously saved file resource
     const existingFile = useQuery({
         queryKey: [
             {

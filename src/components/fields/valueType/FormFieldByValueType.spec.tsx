@@ -78,6 +78,20 @@ describe('FormFieldByValueType', () => {
             expect(screen.getByRole('radio', { name: 'No' })).not.toBeChecked()
         })
 
+        it('does not offer to clear the value when required', async () => {
+            const user = userEvent.setup()
+            const { screen, getValue } = renderField({
+                valueType: 'BOOLEAN',
+                required: true,
+            })
+
+            await user.click(await screen.findByRole('radio', { name: 'Yes' }))
+            expect(getValue()).toBe('true')
+            expect(
+                screen.queryByRole('button', { name: 'Clear' })
+            ).not.toBeInTheDocument()
+        })
+
         it('shows a saved "false" value as No', async () => {
             const { screen } = renderField({
                 valueType: 'BOOLEAN',
@@ -165,7 +179,6 @@ describe('FormFieldByValueType', () => {
         })
 
         it('renders a tree and resolves the saved org unit', async () => {
-            const user = userEvent.setup()
             const { screen, getValue } = renderField({
                 valueType: 'ORGANISATION_UNIT',
                 initialValue: 'childOrgUnit',
@@ -197,8 +210,27 @@ describe('FormFieldByValueType', () => {
             )
             expect(screen.getByText('Selected: Bo')).toBeInTheDocument()
             expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+            expect(getValue()).toBe('childOrgUnit')
+        })
 
-            await user.click(screen.getByRole('button', { name: 'Clear' }))
+        it('selects an org unit and deselects it when clicked again', async () => {
+            const user = userEvent.setup()
+            const { screen, getValue } = renderField({
+                valueType: 'ORGANISATION_UNIT',
+                customData: {
+                    organisationUnits: () =>
+                        Promise.resolve({ ...root, children: 0 }),
+                },
+            })
+
+            const tree = await screen.findByTestId('attr-orgunit-tree')
+            const rootLabel = await within(tree).findByText('Sierra Leone')
+
+            await user.click(rootLabel)
+            expect(getValue()).toBe('rootOrgUnit')
+            expect(screen.getByText('Selected: Sierra Leone')).toBeVisible()
+
+            await user.click(rootLabel)
             expect(getValue()).toBe('')
         })
     })

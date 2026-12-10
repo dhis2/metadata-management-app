@@ -1,6 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
 import {
-    Button,
     CircularLoader,
     Field,
     OrganisationUnitTree,
@@ -23,16 +22,6 @@ type OrganisationUnitSingleSelectFieldProps = Pick<
 
 type SelectedOrgUnit = { id: string; path: string; displayName: string }
 
-/** "/a/b/c" => ["/a", "/a/b"] */
-const getAncestorPaths = (path: string) => {
-    const ids = path.split('/').filter(Boolean)
-    return ids.slice(0, -1).map((_, i) => `/${ids.slice(0, i + 1).join('/')}`)
-}
-
-/**
- * Hierarchical single-select for ORGANISATION_UNIT value types.
- * The form value is the UID of the selected organisation unit.
- */
 export function OrganisationUnitSingleSelectField({
     input,
     meta,
@@ -49,8 +38,6 @@ export function OrganisationUnitSingleSelectField({
     const selectedFromSession =
         selectedInSession?.id === value ? selectedInSession : undefined
 
-    // Resolve the path of a previously saved org unit, so it can be shown as
-    // selected and expanded in the tree
     const savedOrgUnit = useQuery({
         queryKey: [
             {
@@ -72,10 +59,9 @@ export function OrganisationUnitSingleSelectField({
 
     const rootIds = useMemo(() => roots.map((ou) => ou.id), [roots])
 
-    // only read by the tree on mount, which happens after the saved value is resolved
     const initiallyExpanded = [
         ...roots.map((ou) => ou.path),
-        ...(selected ? getAncestorPaths(selected.path) : []),
+        ...(selected ? [selected.path] : []),
     ]
 
     const handleChange: OrganisationUnitTreeProps['onChange'] = ({
@@ -91,12 +77,6 @@ export function OrganisationUnitSingleSelectField({
             setSelectedInSession(undefined)
             input.onChange('')
         }
-        input.onBlur()
-    }
-
-    const handleClear = () => {
-        setSelectedInSession(undefined)
-        input.onChange('')
         input.onBlur()
     }
 
@@ -133,16 +113,11 @@ export function OrganisationUnitSingleSelectField({
             </div>
             {value && (
                 <div className={css.orgUnitSelection}>
-                    <span>
-                        {i18n.t('Selected: {{name}}', {
-                            name: selected?.displayName ?? value,
-                            interpolation: { escapeValue: false },
-                            nsSeparator: '~:~',
-                        })}
-                    </span>
-                    <Button small secondary onClick={handleClear}>
-                        {i18n.t('Clear')}
-                    </Button>
+                    {i18n.t('Selected: {{name}}', {
+                        name: selected?.displayName ?? value,
+                        interpolation: { escapeValue: false },
+                        nsSeparator: '~:~',
+                    })}
                 </div>
             )}
         </Field>
