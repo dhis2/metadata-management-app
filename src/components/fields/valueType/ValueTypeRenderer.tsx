@@ -1,10 +1,12 @@
 import i18n from '@dhis2/d2-i18n'
 import { CheckboxFieldFF, InputFieldFF, TextAreaFieldFF } from '@dhis2/ui'
-import React, { useMemo } from 'react'
+import React from 'react'
 import { FieldRenderProps } from 'react-final-form'
 import { ValueType } from '../../../lib'
-import { ModelSingleSelectField } from '../../metadataFormControls/ModelSingleSelect'
 import { DateFieldFF, DateTimeFieldFF, TimeFieldFF } from '../date'
+import { BooleanRadioField } from './BooleanRadioField'
+import { FileResourceField } from './FileResourceField'
+import { OrganisationUnitSingleSelectField } from './OrganisationUnitSingleSelectField'
 
 type CommonFieldProps = {
     label?: string
@@ -35,13 +37,11 @@ export function ValueTypeRenderer(
     const valueType = props.valueType
     const value = props.input.value
 
-    // ModelSingleSelects needs value to be an object, but the value from field is an id
-    // so keep this stable
-    const stableIdValue = useMemo(() => {
-        return { id: value }
-    }, [value])
+    if (valueType === 'BOOLEAN') {
+        return <BooleanRadioField {...props} />
+    }
 
-    if (valueType === 'BOOLEAN' || valueType === 'TRUE_ONLY') {
+    if (valueType === 'TRUE_ONLY') {
         return (
             <CheckboxFieldFF
                 {...props}
@@ -50,10 +50,8 @@ export function ValueTypeRenderer(
                     ...props.input,
                     checked: value === 'true',
                     onChange: (e) => {
-                        const falseValue =
-                            valueType === 'BOOLEAN' ? 'false' : undefined
                         props.input.onChange(
-                            e.target.checked ? 'true' : falseValue
+                            e.target.checked ? 'true' : undefined
                         )
                     },
                 }}
@@ -97,42 +95,15 @@ export function ValueTypeRenderer(
     }
 
     if (valueType === 'FILE_RESOURCE') {
-        return (
-            <ModelSingleSelectField
-                {...props}
-                showNoValueOption
-                query={{
-                    resource: 'fileResources',
-                }}
-                input={{
-                    ...props.input,
-                    value: stableIdValue,
-                    onChange: (e) => {
-                        props.input.onChange(e?.id)
-                    },
-                    onBlur: props.input.onBlur,
-                }}
-            />
-        )
+        return <FileResourceField {...props} />
+    }
+
+    if (valueType === 'IMAGE') {
+        return <FileResourceField {...props} image />
     }
 
     if (valueType === 'ORGANISATION_UNIT') {
-        return (
-            <ModelSingleSelectField
-                {...props}
-                showNoValueOption
-                query={{
-                    resource: 'organisationUnits',
-                }}
-                input={{
-                    ...props.input,
-                    value: stableIdValue,
-                    onChange: (e) => {
-                        props.input.onChange(e?.id)
-                    },
-                }}
-            />
-        )
+        return <OrganisationUnitSingleSelectField {...props} />
     }
 
     if (valueType === 'AGE') {

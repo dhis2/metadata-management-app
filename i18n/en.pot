@@ -5,11 +5,14 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
-"PO-Revision-Date: 2026-11-04T15:18:40.722Z\n"
+"POT-Creation-Date: 2026-12-03T06:41:22.858Z\n"
+"PO-Revision-Date: 2026-12-03T06:41:22.858Z\n"
 
 msgid "schemas"
 msgstr "schemas"
+
+msgid "Learn more"
+msgstr "Learn more"
 
 msgid "This page is not enabled for for the software version you are using"
 msgstr "This page is not enabled for for the software version you are using"
@@ -570,6 +573,48 @@ msgstr "Save and close"
 
 msgid "Required"
 msgstr "Required"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "Failed to upload file"
+msgstr "Failed to upload file"
+
+msgid "Change image"
+msgstr "Change image"
+
+msgid "Change file"
+msgstr "Change file"
+
+msgid "Upload image"
+msgstr "Upload image"
+
+msgid "Upload file"
+msgstr "Upload file"
+
+msgid "Uploading {{name}}…"
+msgstr "Uploading {{name}}…"
+
+msgid "Loading…"
+msgstr "Loading…"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Preview of current image"
+msgstr "Preview of current image"
+
+msgid "No organisation units available"
+msgstr "No organisation units available"
+
+msgid "Selected: {{name}}"
+msgstr "Selected: {{name}}"
 
 msgid "Please enter a GeoJSON value"
 msgstr "Please enter a GeoJSON value"
@@ -3787,9 +3832,6 @@ msgstr "Closing date: {{closingDate}}"
 msgid "No closing date"
 msgstr "No closing date"
 
-msgid "Remove"
-msgstr "Remove"
-
 msgid "Add a period entry rule"
 msgstr "Add a period entry rule"
 
@@ -4376,9 +4418,6 @@ msgstr "Upload an image"
 msgid "JPG, PNG or GIF · max 10 MB"
 msgstr "JPG, PNG or GIF · max 10 MB"
 
-msgid "Preview of current image"
-msgstr "Preview of current image"
-
 msgid "Placement in hierarchy"
 msgstr "Placement in hierarchy"
 
@@ -4466,9 +4505,6 @@ msgstr ""
 
 msgid "Add a unit inside"
 msgstr "Add a unit inside"
-
-msgid "No organisation units available"
-msgstr "No organisation units available"
 
 msgid "Load more for {{orgUnitName}}"
 msgstr "Load more for {{orgUnitName}}"
@@ -5216,6 +5252,28 @@ msgstr "Update analytics period boundary"
 msgid "Add a period boundary"
 msgstr "Add a period boundary"
 
+msgid "Change data source?"
+msgstr "Change data source?"
+
+msgid ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+msgstr ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+
+msgid "Continue"
+msgstr "Continue"
+
+msgid "Data source"
+msgstr "Data source"
+
+msgid "Uses data from all events within a program stage"
+msgstr "Uses data from all events within a program stage"
+
+msgid "Uses data combined from the latest events across the enrollment"
+msgstr "Uses data combined from the latest events across the enrollment"
+
 msgid "Event organisation unit default"
 msgstr "Event organisation unit default"
 
@@ -5245,15 +5303,6 @@ msgstr "Configuration"
 
 msgid "Choose the program and data types this program indicator applies to."
 msgstr "Choose the program and data types this program indicator applies to."
-
-msgid "Data source"
-msgstr "Data source"
-
-msgid "Uses data from all events within a program stage"
-msgstr "Uses data from all events within a program stage"
-
-msgid "Uses data combined from the latest events across the enrollment"
-msgstr "Uses data combined from the latest events across the enrollment"
 
 msgid "Configure the program indicator expression."
 msgstr "Configure the program indicator expression."
@@ -5680,9 +5729,6 @@ msgstr "Collect standalone events with no person or entity attached."
 
 msgid "Collect events for a person or other entity over time."
 msgstr "Collect events for a person or other entity over time."
-
-msgid "Continue"
-msgstr "Continue"
 
 msgid "Access updated successfully"
 msgstr "Access updated successfully"
@@ -6457,12 +6503,6 @@ msgstr "Resource created successfully"
 msgid "Web and executable files are not allowed ({{extensions}})"
 msgstr "Web and executable files are not allowed ({{extensions}})"
 
-msgid "Change file"
-msgstr "Change file"
-
-msgid "Upload file"
-msgstr "Upload file"
-
 msgid "Resource type"
 msgstr "Resource type"
 
@@ -6644,9 +6684,6 @@ msgid ""
 msgstr ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
-
-msgid "Clear"
-msgstr "Clear"
 
 msgid "Pattern for automatically generated values"
 msgstr "Pattern for automatically generated values"
