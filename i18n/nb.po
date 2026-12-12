@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
+"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Karoline Tufte Lien <karoline@dhis2.org>, 2026\n"
 "Language-Team: Norwegian Bokmål (https://app.transifex.com/hisp-uio/teams/100509/nb/)\n"
@@ -18,6 +18,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "schemas"
+msgstr ""
+
+msgid "Learn more"
 msgstr ""
 
 msgid "This page is not enabled for for the software version you are using"
@@ -709,9 +712,6 @@ msgstr ""
 
 msgid "Search for organisation units"
 msgstr ""
-
-msgid "Select organisation units"
-msgstr "Velg organisasjonsenheter"
 
 msgid ""
 "This short name is already in use. Consider updating the name to avoid a "
@@ -4964,6 +4964,26 @@ msgstr ""
 msgid "Add a period boundary"
 msgstr ""
 
+msgid "Change data source?"
+msgstr ""
+
+msgid ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+msgstr ""
+
+msgid "Continue"
+msgstr "Fortsett"
+
+msgid "Data source"
+msgstr "Datakilde"
+
+msgid "Uses data from all events within a program stage"
+msgstr ""
+
+msgid "Uses data combined from the latest events across the enrollment"
+msgstr ""
+
 msgid "Event organisation unit default"
 msgstr ""
 
@@ -4992,15 +5012,6 @@ msgid "Configuration"
 msgstr "Konfigurasjon"
 
 msgid "Choose the program and data types this program indicator applies to."
-msgstr ""
-
-msgid "Data source"
-msgstr "Datakilde"
-
-msgid "Uses data from all events within a program stage"
-msgstr ""
-
-msgid "Uses data combined from the latest events across the enrollment"
 msgstr ""
 
 msgid "Configure the program indicator expression."
@@ -5417,9 +5428,6 @@ msgstr ""
 
 msgid "Collect events for a person or other entity over time."
 msgstr ""
-
-msgid "Continue"
-msgstr "Fortsett"
 
 msgid "Access updated successfully"
 msgstr ""
