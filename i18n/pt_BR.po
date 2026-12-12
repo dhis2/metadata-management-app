@@ -2,15 +2,15 @@
 # Breno Horsth <breno@dhis2.org>, 2025
 # Mozafar Haider, 2026
 # Thiago Rocha, 2026
-# Philip Larsen Donnelly, 2026
 # Viktor Varland <viktor@dhis2.org>, 2026
+# Philip Larsen Donnelly, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-17T17:55:55.361Z\n"
+"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
-"Last-Translator: Viktor Varland <viktor@dhis2.org>, 2026\n"
+"Last-Translator: Philip Larsen Donnelly, 2026\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/hisp-uio/teams/100509/pt_BR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -19,6 +19,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 msgid "schemas"
+msgstr ""
+
+msgid "Learn more"
 msgstr ""
 
 msgid "This page is not enabled for for the software version you are using"
@@ -709,9 +712,6 @@ msgid ""
 msgstr ""
 
 msgid "Search for organisation units"
-msgstr ""
-
-msgid "Select organisation units"
 msgstr ""
 
 msgid ""
@@ -4209,6 +4209,9 @@ msgstr ""
 msgid "Longitude"
 msgstr "Longitude"
 
+msgid "Latitude"
+msgstr "Latitude"
+
 msgid "{{type}} coordinates are not editable"
 msgstr ""
 
@@ -4284,8 +4287,8 @@ msgid "Must be a valid url"
 msgstr ""
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 and"
+" 90"
 msgstr ""
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
@@ -4293,8 +4296,8 @@ msgstr ""
 
 msgid ""
 "The organisation unit was saved successfully but there was a problem saving ${fieldToSaveSeparatelyErrors.join(\n"
-"                            ' and '\n"
-"                        )}"
+"                                ' and '\n"
+"                            )}"
 msgstr ""
 
 msgid "Add a unit inside"
@@ -4946,6 +4949,26 @@ msgstr ""
 msgid "Add a period boundary"
 msgstr ""
 
+msgid "Change data source?"
+msgstr ""
+
+msgid ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+msgstr ""
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Data source"
+msgstr "Fonte de dados"
+
+msgid "Uses data from all events within a program stage"
+msgstr ""
+
+msgid "Uses data combined from the latest events across the enrollment"
+msgstr ""
+
 msgid "Event organisation unit default"
 msgstr ""
 
@@ -4974,15 +4997,6 @@ msgid "Configuration"
 msgstr "Configuração"
 
 msgid "Choose the program and data types this program indicator applies to."
-msgstr ""
-
-msgid "Data source"
-msgstr "Fonte de dados"
-
-msgid "Uses data from all events within a program stage"
-msgstr ""
-
-msgid "Uses data combined from the latest events across the enrollment"
 msgstr ""
 
 msgid "Configure the program indicator expression."
@@ -5181,13 +5195,13 @@ msgstr ""
 msgid "Static text"
 msgstr ""
 
-msgid "Expression to evaluate and display after static text."
+msgid "Expression to evaluate and display after static text"
 msgstr ""
 
 msgid "Key label"
 msgstr ""
 
-msgid "Expression to evaluate and display as value."
+msgid "Expression to evaluate and display as value"
 msgstr ""
 
 msgid "Data element to hide"
@@ -5208,7 +5222,13 @@ msgstr ""
 msgid "Program rule variable for scheduled date"
 msgstr ""
 
-msgid "Date to send message."
+msgid "Date to send message"
+msgstr ""
+
+msgid "Data element to make mandatory"
+msgstr ""
+
+msgid "Tracked entity attribute to make mandatory"
 msgstr ""
 
 msgid "Option group to show"
@@ -5235,7 +5255,7 @@ msgstr ""
 msgid "Hide option group"
 msgstr ""
 
-msgid "Hide program stage"
+msgid "Prevent adding new events to stage"
 msgstr ""
 
 msgid "Hide section"
@@ -5250,7 +5270,7 @@ msgstr ""
 msgid "Send message"
 msgstr "Enviar mensagem"
 
-msgid "Set mandatory field"
+msgid "Make field mandatory"
 msgstr ""
 
 msgid "Show error"
@@ -5332,13 +5352,13 @@ msgstr ""
 msgid "Hide field: {{target}}"
 msgstr ""
 
-msgid "Set mandatory field: {{target}}"
+msgid "Make field mandatory: {{target}}"
 msgstr ""
 
 msgid "Hide section: {{section}}"
 msgstr ""
 
-msgid "Hide program stage: {{stage}}"
+msgid "Prevent adding new events to stage: {{stage}}"
 msgstr ""
 
 msgid "Assign: {{data}} to field {{target}}"
@@ -5393,9 +5413,6 @@ msgstr ""
 
 msgid "Collect events for a person or other entity over time."
 msgstr ""
-
-msgid "Continue"
-msgstr "Continuar"
 
 msgid "Access updated successfully"
 msgstr ""

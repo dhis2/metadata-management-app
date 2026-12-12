@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
+"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: easylin <lin_xd@126.com>, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/hisp-uio/teams/100509/zh/)\n"
@@ -20,6 +20,9 @@ msgstr ""
 
 msgid "schemas"
 msgstr "架构"
+
+msgid "Learn more"
+msgstr ""
 
 msgid "This page is not enabled for for the software version you are using"
 msgstr "您使用的软件版本未启用此页面"
@@ -712,9 +715,6 @@ msgstr ""
 
 msgid "Search for organisation units"
 msgstr "搜索组织单位"
-
-msgid "Select organisation units"
-msgstr "选择机构"
 
 msgid ""
 "This short name is already in use. Consider updating the name to avoid a "
@@ -4337,7 +4337,7 @@ msgstr "必须是有效的网址"
 msgid ""
 "Longitude should be between -180 and 180. Latitude should be between -90 and"
 " 90"
-msgstr ""
+msgstr "经度应在-180到180之间。纬度应在-90到90之间。"
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
 msgstr "父组织单位不能是其自身或其后代。"
@@ -4347,6 +4347,9 @@ msgid ""
 "                                ' and '\n"
 "                            )}"
 msgstr ""
+"组织单位已成功保存，但在保存 ${fieldToSaveSeparatelyErrors.join(\n"
+"                                ' and '\n"
+"                            )} 时出现问题"
 
 msgid "Add a unit inside"
 msgstr "在内部增加一个单元"
@@ -4996,6 +4999,26 @@ msgstr "更新分析时段边界"
 msgid "Add a period boundary"
 msgstr "添加句号边界"
 
+msgid "Change data source?"
+msgstr ""
+
+msgid ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+msgstr ""
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Data source"
+msgstr "数据源"
+
+msgid "Uses data from all events within a program stage"
+msgstr "使用项目阶段内所有事件的数据"
+
+msgid "Uses data combined from the latest events across the enrollment"
+msgstr "使用来自整个注册过程中最新事件的综合数据"
+
 msgid "Event organisation unit default"
 msgstr "活动组织单位默认值"
 
@@ -5025,15 +5048,6 @@ msgstr "配置"
 
 msgid "Choose the program and data types this program indicator applies to."
 msgstr "选择该程序指示符适用的程序和数据类型。"
-
-msgid "Data source"
-msgstr "数据源"
-
-msgid "Uses data from all events within a program stage"
-msgstr "使用项目阶段内所有事件的数据"
-
-msgid "Uses data combined from the latest events across the enrollment"
-msgstr "使用来自整个注册过程中最新事件的综合数据"
 
 msgid "Configure the program indicator expression."
 msgstr "配置程序指示器表达式。"
@@ -5389,13 +5403,13 @@ msgid "Hide field: {{target}}"
 msgstr "隐藏字段：{{target}}"
 
 msgid "Make field mandatory: {{target}}"
-msgstr ""
+msgstr "将字段设为必填：{{target}}"
 
 msgid "Hide section: {{section}}"
 msgstr "隐藏部分：{{section}}"
 
 msgid "Prevent adding new events to stage: {{stage}}"
-msgstr ""
+msgstr "禁止向舞台添加新事件：{{stage}}"
 
 msgid "Assign: {{data}} to field {{target}}"
 msgstr "分配：{{data}} 到字段{{target}}"
@@ -5449,9 +5463,6 @@ msgstr "收集不附带个人或实体的独立事件。"
 
 msgid "Collect events for a person or other entity over time."
 msgstr "收集个人或其他实体在一段时间内发生的事件。"
-
-msgid "Continue"
-msgstr "继续"
 
 msgid "Access updated successfully"
 msgstr "成功更新访问权限"

@@ -21,7 +21,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-11-04T15:18:40.721Z\n"
+"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Yayra Gomado <ygomado@hispwca.org>, 2026\n"
 "Language-Team: French (https://app.transifex.com/hisp-uio/teams/100509/fr/)\n"
@@ -33,6 +33,9 @@ msgstr ""
 
 msgid "schemas"
 msgstr "schémas"
+
+msgid "Learn more"
+msgstr ""
 
 msgid "This page is not enabled for for the software version you are using"
 msgstr ""
@@ -751,9 +754,6 @@ msgstr ""
 
 msgid "Search for organisation units"
 msgstr "Recherche d'unités d'organisation"
-
-msgid "Select organisation units"
-msgstr "Sélectionner les unités d'organisation"
 
 msgid ""
 "This short name is already in use. Consider updating the name to avoid a "
@@ -5441,6 +5441,29 @@ msgstr "Mettre à jour les limites de la période d'analyse"
 msgid "Add a period boundary"
 msgstr "Ajouter une limite de période"
 
+msgid "Change data source?"
+msgstr ""
+
+msgid ""
+"Changing the data source will reset the period boundaries and remove any "
+"custom period boundaries you have added."
+msgstr ""
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Data source"
+msgstr "Source des données"
+
+msgid "Uses data from all events within a program stage"
+msgstr ""
+"Utilise les données issues de tous les événements d'une étape de programme"
+
+msgid "Uses data combined from the latest events across the enrollment"
+msgstr ""
+"Utilise les données issues de la synthèse des derniers événements relatifs "
+"aux inscriptions"
+
 msgid "Event organisation unit default"
 msgstr "Unité d'organisation d'événements par défaut"
 
@@ -5472,18 +5495,6 @@ msgid "Choose the program and data types this program indicator applies to."
 msgstr ""
 "Sélectionner le programme et les types de données auxquels s'applique cet "
 "indicateur de programme."
-
-msgid "Data source"
-msgstr "Source des données"
-
-msgid "Uses data from all events within a program stage"
-msgstr ""
-"Utilise les données issues de tous les événements d'une étape de programme"
-
-msgid "Uses data combined from the latest events across the enrollment"
-msgstr ""
-"Utilise les données issues de la synthèse des derniers événements relatifs "
-"aux inscriptions"
 
 msgid "Configure the program indicator expression."
 msgstr "Configurer l'expression de l'indicateur de programme."
@@ -5753,7 +5764,7 @@ msgid "Data element to make mandatory"
 msgstr "Élément de données à rendre obligatoire"
 
 msgid "Tracked entity attribute to make mandatory"
-msgstr ""
+msgstr "Attribut d'entité suivie à rendre obligatoire"
 
 msgid "Option group to show"
 msgstr "Groupe d'options à afficher"
@@ -5943,9 +5954,6 @@ msgstr ""
 
 msgid "Collect events for a person or other entity over time."
 msgstr ""
-
-msgid "Continue"
-msgstr "Continuer"
 
 msgid "Access updated successfully"
 msgstr ""
