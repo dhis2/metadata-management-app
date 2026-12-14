@@ -713,9 +713,6 @@ msgstr ""
 msgid "Search for organisation units"
 msgstr "Search for organisation units"
 
-msgid "Select organisation units"
-msgstr "Select organisation units"
-
 msgid ""
 "This short name is already in use. Consider updating the name to avoid a "
 "duplication."
@@ -4370,6 +4367,9 @@ msgstr "There was an error moving organisation units: {{orgUnitNames}}"
 msgid "Longitude"
 msgstr "Longitude"
 
+msgid "Latitude"
+msgstr "Latitude"
+
 msgid "{{type}} coordinates are not editable"
 msgstr "{{type}} coordinates are not editable"
 
@@ -4447,11 +4447,11 @@ msgid "Must be a valid url"
 msgstr "Must be a valid url"
 
 msgid ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 "
+"and 90"
 msgstr ""
-"Longitude should be between -90 and 90. Latitude should be between -180 and "
-"180"
+"Longitude should be between -180 and 180. Latitude should be between -90 "
+"and 90"
 
 msgid "Parent organisation unit cannot be itself or a descendant of itself."
 msgstr "Parent organisation unit cannot be itself or a descendant of itself."

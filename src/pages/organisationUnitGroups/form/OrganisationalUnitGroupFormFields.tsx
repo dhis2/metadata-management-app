@@ -4,7 +4,7 @@ import {
     CustomAttributesSection,
     DefaultIdentifiableFields,
     DescriptionField,
-    OrganisationUnitField,
+    OrganisationUnitTreeWithToolbarFormField,
     StandardFormField,
     StandardFormSection,
     StandardFormSectionDescription,
@@ -37,9 +37,7 @@ export const OrganisationalUnitGroupFormFields = () => {
             </StandardFormSection>
             <StandardFormSection>
                 <StandardFormSectionTitle>
-                    <label htmlFor={'organisationUnitGroups'}>
-                        {i18n.t('Organisation units')}
-                    </label>
+                    {i18n.t('Organisation units')}
                 </StandardFormSectionTitle>
                 <StandardFormSectionDescription>
                     {i18n.t(
@@ -47,7 +45,7 @@ export const OrganisationalUnitGroupFormFields = () => {
                     )}
                 </StandardFormSectionDescription>
                 <StandardFormField>
-                    <OrganisationUnitField label={''} />
+                    <OrganisationUnitTreeWithToolbarFormField />
                 </StandardFormField>
             </StandardFormSection>
             <CustomAttributesSection schemaSection={section} />
