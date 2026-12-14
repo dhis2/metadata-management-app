@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-03T06:41:22.858Z\n"
-"PO-Revision-Date: 2026-12-03T06:41:22.858Z\n"
+"POT-Creation-Date: 2026-12-14T07:13:51.092Z\n"
+"PO-Revision-Date: 2026-12-14T07:13:51.093Z\n"
 
 msgid "schemas"
 msgstr "schemas"
@@ -582,33 +582,6 @@ msgstr "No"
 
 msgid "Clear"
 msgstr "Clear"
-
-msgid "Failed to upload file"
-msgstr "Failed to upload file"
-
-msgid "Change image"
-msgstr "Change image"
-
-msgid "Change file"
-msgstr "Change file"
-
-msgid "Upload image"
-msgstr "Upload image"
-
-msgid "Upload file"
-msgstr "Upload file"
-
-msgid "Uploading {{name}}…"
-msgstr "Uploading {{name}}…"
-
-msgid "Loading…"
-msgstr "Loading…"
-
-msgid "Remove"
-msgstr "Remove"
-
-msgid "Preview of current image"
-msgstr "Preview of current image"
 
 msgid "No organisation units available"
 msgstr "No organisation units available"
@@ -3832,6 +3805,9 @@ msgstr "Closing date: {{closingDate}}"
 msgid "No closing date"
 msgstr "No closing date"
 
+msgid "Remove"
+msgstr "Remove"
+
 msgid "Add a period entry rule"
 msgstr "Add a period entry rule"
 
@@ -4417,6 +4393,9 @@ msgstr "Upload an image"
 
 msgid "JPG, PNG or GIF · max 10 MB"
 msgstr "JPG, PNG or GIF · max 10 MB"
+
+msgid "Preview of current image"
+msgstr "Preview of current image"
 
 msgid "Placement in hierarchy"
 msgstr "Placement in hierarchy"
@@ -6502,6 +6481,12 @@ msgstr "Resource created successfully"
 
 msgid "Web and executable files are not allowed ({{extensions}})"
 msgstr "Web and executable files are not allowed ({{extensions}})"
+
+msgid "Change file"
+msgstr "Change file"
+
+msgid "Upload file"
+msgstr "Upload file"
 
 msgid "Resource type"
 msgstr "Resource type"

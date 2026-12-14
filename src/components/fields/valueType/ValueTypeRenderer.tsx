@@ -1,11 +1,11 @@
 import i18n from '@dhis2/d2-i18n'
 import { CheckboxFieldFF, InputFieldFF, TextAreaFieldFF } from '@dhis2/ui'
-import React from 'react'
+import React, { useMemo } from 'react'
 import { FieldRenderProps } from 'react-final-form'
 import { ValueType } from '../../../lib'
+import { ModelSingleSelectField } from '../../metadataFormControls/ModelSingleSelect'
 import { DateFieldFF, DateTimeFieldFF, TimeFieldFF } from '../date'
 import { BooleanRadioField } from './BooleanRadioField'
-import { FileResourceField } from './FileResourceField'
 import { OrganisationUnitSingleSelectField } from './OrganisationUnitSingleSelectField'
 
 type CommonFieldProps = {
@@ -36,6 +36,12 @@ export function ValueTypeRenderer(
 ) {
     const valueType = props.valueType
     const value = props.input.value
+
+    // ModelSingleSelects needs value to be an object, but the value from field is an id
+    // so keep this stable
+    const stableIdValue = useMemo(() => {
+        return { id: value }
+    }, [value])
 
     if (valueType === 'BOOLEAN') {
         return <BooleanRadioField {...props} />
@@ -95,11 +101,23 @@ export function ValueTypeRenderer(
     }
 
     if (valueType === 'FILE_RESOURCE') {
-        return <FileResourceField {...props} />
-    }
-
-    if (valueType === 'IMAGE') {
-        return <FileResourceField {...props} image />
+        return (
+            <ModelSingleSelectField
+                {...props}
+                showNoValueOption
+                query={{
+                    resource: 'fileResources',
+                }}
+                input={{
+                    ...props.input,
+                    value: stableIdValue,
+                    onChange: (e) => {
+                        props.input.onChange(e?.id)
+                    },
+                    onBlur: props.input.onBlur,
+                }}
+            />
+        )
     }
 
     if (valueType === 'ORGANISATION_UNIT') {

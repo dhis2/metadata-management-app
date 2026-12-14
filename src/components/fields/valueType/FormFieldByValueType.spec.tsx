@@ -103,69 +103,6 @@ describe('FormFieldByValueType', () => {
         })
     })
 
-    describe('FILE_RESOURCE and IMAGE', () => {
-        it('uploads a file and stores the file resource id', async () => {
-            // FileInput defaults to accept="*", which user-event would treat as a mime filter
-            const user = userEvent.setup({ applyAccept: false })
-            const createFileResource = jest.fn(() =>
-                Promise.resolve({
-                    response: {
-                        fileResource: { id: 'fileRes1234', name: 'doc.pdf' },
-                    },
-                })
-            )
-            const { screen, getValue } = renderField({
-                valueType: 'FILE_RESOURCE',
-                customData: { fileResources: createFileResource },
-            })
-
-            const input = screen.container.querySelector(
-                'input[type="file"]'
-            ) as HTMLInputElement
-            expect(input).toBeInTheDocument()
-            expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
-
-            await user.upload(
-                input,
-                new File(['content'], 'doc.pdf', { type: 'application/pdf' })
-            )
-
-            await waitFor(() => expect(getValue()).toBe('fileRes1234'))
-            expect(createFileResource).toHaveBeenCalledWith(
-                'create',
-                expect.objectContaining({
-                    data: expect.objectContaining({ domain: 'DOCUMENT' }),
-                }),
-                expect.anything()
-            )
-            expect(screen.getByText('doc.pdf')).toBeInTheDocument()
-
-            await user.click(screen.getByText('Remove'))
-            expect(getValue()).toBe('')
-        })
-
-        it('shows the name of a previously saved file', async () => {
-            const { screen } = renderField({
-                valueType: 'FILE_RESOURCE',
-                initialValue: 'savedFile12',
-                customData: {
-                    fileResources: { id: 'savedFile12', name: 'saved.txt' },
-                },
-            })
-            expect(await screen.findByText('saved.txt')).toBeInTheDocument()
-        })
-
-        it('renders an image upload for IMAGE', async () => {
-            const { screen } = renderField({ valueType: 'IMAGE' })
-            const input = screen.container.querySelector(
-                'input[type="file"]'
-            ) as HTMLInputElement
-            expect(input).toHaveAttribute('accept', 'image/*')
-            expect(screen.getByText('Upload image')).toBeInTheDocument()
-            expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
-        })
-    })
-
     describe('ORGANISATION_UNIT', () => {
         const root = {
             id: 'rootOrgUnit',
