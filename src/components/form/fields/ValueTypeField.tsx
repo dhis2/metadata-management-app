@@ -11,6 +11,9 @@ import {
 } from '../../../lib'
 import { ConfirmationModalWrapper } from '../../confirmationModal'
 
+// still returned by older servers, but not meant to be selectable
+export const HIDDEN_VALUE_TYPES = ['TRACKER_ASSOCIATE', 'REFERENCE']
+
 const valueTypeHelpText = i18n.t('Choose the kind of data to collect.')
 
 const valueTypeDisabledHelpText = i18n.t(
@@ -77,6 +80,11 @@ export function ValueTypeField({
             }))
             .filter(({ value }: { value: string }) => {
                 return showMultiTextOption || value !== 'MULTI_TEXT'
+            })
+            .filter(({ value }: { value: string }) => {
+                return (
+                    !HIDDEN_VALUE_TYPES.includes(value) || value === input.value
+                )
             }) || []
 
     const combinedHelpText = disabled

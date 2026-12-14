@@ -5,6 +5,7 @@ import React from 'react'
 import schemaMock from '../../__mocks__/schema/attributeSchema.json'
 import optionSetSchemaMock from '../../__mocks__/schema/optionSet.json'
 import { FOOTER_ID } from '../../app/layout/Layout'
+import { HIDDEN_VALUE_TYPES } from '../../components/form/fields/ValueTypeField'
 import * as lib from '../../lib'
 import {
     ModelSchemas,
@@ -35,8 +36,11 @@ jest.mock('use-debounce', () => ({
     useDebouncedCallback: (fn: any) => fn,
 }))
 
+const selectableValueTypes = mockSchema.properties.valueType.constants.filter(
+    (constant) => !HIDDEN_VALUE_TYPES.includes(constant)
+)
 const VALUE_TYPES_OPTIONS =
-    mockSchema.properties.valueType.constants?.map((constant) => ({
+    selectableValueTypes.map((constant) => ({
         value: constant,
         displayName: getConstantTranslation(constant),
     })) ?? []
@@ -294,7 +298,7 @@ describe('Attributes form tests', () => {
                 screen.getByTestId('formfields-valueType'),
                 {
                     selected: 'Text',
-                    options: mockSchema.properties.valueType.constants
+                    options: selectableValueTypes
                         .filter((o) => o !== 'MULTI_TEXT')
                         .map((o) => ({
                             displayName: getConstantTranslation(o),

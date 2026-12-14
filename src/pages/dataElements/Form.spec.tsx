@@ -7,6 +7,7 @@ import schemaMock from '../../__mocks__/schema/dataElements.json'
 import optionSetSchemaMock from '../../__mocks__/schema/optionSet.json'
 import { FOOTER_ID } from '../../app/layout/Layout'
 import { DISABLING_VALUE_TYPES } from '../../components/form/fields/AggregationTypeFieldByValueType'
+import { HIDDEN_VALUE_TYPES } from '../../components/form/fields/ValueTypeField'
 import {
     DEFAULT_CATEGORY_COMBO,
     DEFAULT_CATEGORYCOMBO_SELECT_OPTION,
@@ -345,11 +346,12 @@ describe('Data elements form tests', () => {
             const { screen } = await renderForm()
             const aName = faker.animal.bird()
             const aShortName = faker.person.firstName()
-            // MULTI_TEXT needs an option set and TRACKER_ASSOCIATE is not in the mocked schema, so neither is selectable here
+            // MULTI_TEXT needs an option set
             const aValueType = randomValueIn(
                 DISABLING_VALUE_TYPES.filter(
                     (type) =>
-                        type !== 'MULTI_TEXT' && type !== 'TRACKER_ASSOCIATE'
+                        type !== 'MULTI_TEXT' &&
+                        !HIDDEN_VALUE_TYPES.includes(type)
                 )
             )
 
@@ -409,6 +411,19 @@ describe('Data elements form tests', () => {
                 opt.textContent?.includes(VALUE_TYPE.MULTI_TEXT)
             )
             expect(multiTextOptions).toHaveLength(0)
+        })
+        it('should not offer tracker associate or reference as value types', async () => {
+            const { screen } = await renderForm()
+            const valueTypeOptions = await uiActions.openSingleSelect(
+                screen.getByTestId('formfields-valueType'),
+                screen
+            )
+            const optionLabels = valueTypeOptions.map((opt) => opt.textContent)
+            HIDDEN_VALUE_TYPES.forEach((valueType) => {
+                expect(optionLabels).not.toContain(
+                    getConstantTranslation(valueType)
+                )
+            })
         })
         it('should open the category combo new form in a drawer when clicking the "Add new" button', async () => {
             const { screen } = await renderForm()
@@ -655,7 +670,11 @@ describe('Data elements form tests', () => {
                 {
                     selected: 'Number',
                     options: mockSchema.properties.valueType.constants
-                        .filter((o) => o !== 'MULTI_TEXT')
+                        .filter(
+                            (o) =>
+                                o !== 'MULTI_TEXT' &&
+                                !HIDDEN_VALUE_TYPES.includes(o)
+                        )
                         .map((o) => ({
                             displayName: getConstantTranslation(o),
                         })),
