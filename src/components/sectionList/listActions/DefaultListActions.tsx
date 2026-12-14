@@ -9,10 +9,12 @@ import {
     ListActions,
     ActionShowDetails,
     ActionMore,
+    ExtraActionProps,
 } from './SectionListActions'
 
 export type DefaultListActionProps = {
     model: BaseListModel
+    ExtraAction?: React.ComponentType<ExtraActionProps>
     onShowDetailsClick: (model: BaseListModel) => void
     onOpenSharingClick: (id: string) => void
     onOpenTranslationClick: (model: BaseListModel) => void
@@ -21,6 +23,7 @@ export type DefaultListActionProps = {
 
 export const DefaultListActions = ({
     model,
+    ExtraAction,
     onShowDetailsClick,
     onOpenSharingClick,
     onOpenTranslationClick,
@@ -43,6 +46,7 @@ export const DefaultListActions = ({
                 shareable={shareable}
                 clonable={clonable}
                 model={model}
+                ExtraAction={ExtraAction}
                 onShowDetailsClick={() => onShowDetailsClick(model)}
                 onOpenSharingClick={() => onOpenSharingClick(model.id)}
                 onTranslateClick={() => onOpenTranslationClick(model)}

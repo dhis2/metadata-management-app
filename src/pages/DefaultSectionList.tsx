@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import React from 'react'
 import { SectionListWrapper } from '../components'
 import { DefaultListActionProps } from '../components/sectionList/listActions/DefaultListActions'
+import { ExtraActionProps } from '../components/sectionList/listActions/SectionListActions'
 import { useModelListView } from '../components/sectionList/listView'
 import { DefaultToolbarProps } from '../components/sectionList/toolbar/DefaultToolbar'
 import {
@@ -26,6 +27,7 @@ export type DefaultSectionListProps = {
     ActionsComponent?: React.ComponentType<DefaultListActionProps>
     ToolbarComponent?: React.ComponentType<DefaultToolbarProps>
     isRowClickable?: (model: BaseListModel) => boolean
+    ExtraAction?: React.ComponentType<ExtraActionProps>
 }
 export const DefaultSectionList = ({
     filters,
@@ -33,6 +35,7 @@ export const DefaultSectionList = ({
     ActionsComponent,
     ToolbarComponent,
     isRowClickable,
+    ExtraAction,
 }: DefaultSectionListProps) => {
     const section = useModelSectionHandleOrThrow()
     const { columns } = useModelListView()
@@ -79,6 +82,7 @@ export const DefaultSectionList = ({
                 ActionsComponent={ActionsComponent}
                 ToolbarComponent={ToolbarComponent}
                 isRowClickable={isRowClickable}
+                ExtraAction={ExtraAction}
             />
         </div>
     )
