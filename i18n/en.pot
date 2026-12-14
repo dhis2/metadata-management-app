@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-14T07:13:51.092Z\n"
-"PO-Revision-Date: 2026-12-14T07:13:51.093Z\n"
+"POT-Creation-Date: 2026-12-14T07:30:52.823Z\n"
+"PO-Revision-Date: 2026-12-14T07:30:52.823Z\n"
 
 msgid "schemas"
 msgstr "schemas"
@@ -727,9 +727,6 @@ msgstr ""
 
 msgid "Search for organisation units"
 msgstr "Search for organisation units"
-
-msgid "Select organisation units"
-msgstr "Select organisation units"
 
 msgid ""
 "This short name is already in use. Consider updating the name to avoid a "

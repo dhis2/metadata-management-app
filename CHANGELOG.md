@@ -1,3 +1,10 @@
+## [0.185.5](https://github.com/dhis2/metadata-management-app/compare/v0.185.4...v0.185.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* add level and group selection to organisation unit group form [DHIS2-22579] ([#1066](https://github.com/dhis2/metadata-management-app/issues/1066)) ([c55d782](https://github.com/dhis2/metadata-management-app/commit/c55d782084abdbb215ddac076739cb3a7b9a1ab5))
+
 ## [0.185.4](https://github.com/dhis2/metadata-management-app/compare/v0.185.3...v0.185.4) (2026-12-02)
 
 

@@ -249,6 +249,14 @@ describe('Organisation Unit groups form tests', () => {
             expect(screen.getByTestId('colorpicker-trigger')).toBeVisible()
             expect(screen.getByTestId('symbolpicker-trigger')).toBeVisible()
             expect(screen.getByText('Organisation units')).toBeVisible()
+            expect(
+                screen.getByRole('button', {
+                    name: 'Select/deselect by group or level',
+                })
+            ).toBeVisible()
+            expect(
+                screen.getByPlaceholderText('Search for organisation units')
+            ).toBeVisible()
             attributes.forEach((attribute: { id: string }) => {
                 expect(
                     screen.getByTestId(`attribute-${attribute.id}`)
