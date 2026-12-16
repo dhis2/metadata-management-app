@@ -45,7 +45,7 @@ type SqlViewDataResponse = {
 }
 
 const DOWNLOAD_FORMATS: { extension: string; label: string }[] = [
-    { extension: 'xlsx', label: i18n.t('Excel (.xlsx)') },
+    { extension: 'xls', label: i18n.t('Excel (.xls)') },
     { extension: 'csv', label: i18n.t('CSV (.csv)') },
     { extension: 'pdf', label: i18n.t('PDF (.pdf)') },
     { extension: 'html', label: i18n.t('HTML (.html)') },

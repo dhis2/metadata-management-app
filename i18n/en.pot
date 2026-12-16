@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-16T09:29:35.865Z\n"
-"PO-Revision-Date: 2026-12-16T09:29:35.865Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
+"PO-Revision-Date: 2026-12-16T13:21:09.547Z\n"
 
 msgid "schemas"
 msgstr "schemas"
@@ -6512,8 +6512,8 @@ msgstr "File resources cannot be edited. Delete it and add a new resource instea
 msgid "SQL view results"
 msgstr "SQL view results"
 
-msgid "Excel (.xlsx)"
-msgstr "Excel (.xlsx)"
+msgid "Excel (.xls)"
+msgstr "Excel (.xls)"
 
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
