@@ -1202,6 +1202,25 @@ describe('Data elements form tests', () => {
                 )
             }
         })
+        it('should keep a hidden value type selectable when the data element already uses it', async () => {
+            const { screen } = await renderForm({
+                dataElementOverwrites: {
+                    optionSet: undefined,
+                    valueType: 'REFERENCE',
+                },
+            })
+            const valueTypeSelect = screen.getByTestId('formfields-valueType')
+            expect(
+                within(valueTypeSelect).getByTestId('dhis2-uicore-select-input')
+            ).toHaveTextContent(getConstantTranslation('REFERENCE'))
+            const optionLabels = (
+                await uiActions.openSingleSelect(valueTypeSelect, screen)
+            ).map((opt) => opt.textContent)
+            expect(optionLabels).toContain(getConstantTranslation('REFERENCE'))
+            expect(optionLabels).not.toContain(
+                getConstantTranslation('TRACKER_ASSOCIATE')
+            )
+        })
         it('contains the disaggregation and option sets field prefilled', async () => {
             const { screen, dataElement, categoryCombos, optionSets } =
                 await renderForm()

@@ -11,7 +11,7 @@ import {
 } from '../../../lib'
 import { ConfirmationModalWrapper } from '../../confirmationModal'
 
-// still returned by older servers, but not meant to be selectable
+// not meant to be selectable anymore (TRACKER_ASSOCIATE only exists before 2.43, REFERENCE is still in the schema)
 export const HIDDEN_VALUE_TYPES = ['TRACKER_ASSOCIATE', 'REFERENCE']
 
 const valueTypeHelpText = i18n.t('Choose the kind of data to collect.')
