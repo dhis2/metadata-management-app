@@ -5,6 +5,8 @@ import { FieldRenderProps } from 'react-final-form'
 import { ValueType } from '../../../lib'
 import { ModelSingleSelectField } from '../../metadataFormControls/ModelSingleSelect'
 import { DateFieldFF, DateTimeFieldFF, TimeFieldFF } from '../date'
+import { BooleanRadioField } from './BooleanRadioField'
+import { OrganisationUnitSingleSelectField } from './OrganisationUnitSingleSelectField'
 
 type CommonFieldProps = {
     label?: string
@@ -41,7 +43,11 @@ export function ValueTypeRenderer(
         return { id: value }
     }, [value])
 
-    if (valueType === 'BOOLEAN' || valueType === 'TRUE_ONLY') {
+    if (valueType === 'BOOLEAN') {
+        return <BooleanRadioField {...props} />
+    }
+
+    if (valueType === 'TRUE_ONLY') {
         return (
             <CheckboxFieldFF
                 {...props}
@@ -50,10 +56,8 @@ export function ValueTypeRenderer(
                     ...props.input,
                     checked: value === 'true',
                     onChange: (e) => {
-                        const falseValue =
-                            valueType === 'BOOLEAN' ? 'false' : undefined
                         props.input.onChange(
-                            e.target.checked ? 'true' : falseValue
+                            e.target.checked ? 'true' : undefined
                         )
                     },
                 }}
@@ -117,22 +121,7 @@ export function ValueTypeRenderer(
     }
 
     if (valueType === 'ORGANISATION_UNIT') {
-        return (
-            <ModelSingleSelectField
-                {...props}
-                showNoValueOption
-                query={{
-                    resource: 'organisationUnits',
-                }}
-                input={{
-                    ...props.input,
-                    value: stableIdValue,
-                    onChange: (e) => {
-                        props.input.onChange(e?.id)
-                    },
-                }}
-            />
-        )
+        return <OrganisationUnitSingleSelectField {...props} />
     }
 
     if (valueType === 'AGE') {

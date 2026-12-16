@@ -1,0 +1,13 @@
+.orgUnitTreeWrapper {
+    padding: var(--spacers-dp4);
+    border: 1px solid var(--colors-grey300);
+    border-radius: 3px;
+    max-height: 400px;
+    overflow: auto;
+}
+
+.orgUnitSelection {
+    margin-top: var(--spacers-dp4);
+    font-size: 14px;
+    color: var(--colors-grey800);
+}
