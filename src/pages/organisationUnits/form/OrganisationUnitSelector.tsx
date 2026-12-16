@@ -8,10 +8,16 @@ import classes from './OrganisationUnitSelector.module.css'
 
 export function OrganisationUnitSelector() {
     const fieldName = 'parent'
+    const { input: levelInput } = useField('level', {
+        subscription: { value: true },
+    })
+    const rootOrgUnit = levelInput.value === 1
     const { input, meta } = useField(fieldName, {
         format: (value) => value,
         validate: (value) =>
-            !value && systemRootOrgUnits.length > 0 ? 'Required' : undefined,
+            !value && systemRootOrgUnits.length > 0 && !rootOrgUnit
+                ? 'Required'
+                : undefined,
     })
     const systemRootOrgUnits = useSystemOrgUnits()
     const systemRootOrgUnitsIds = useMemo(

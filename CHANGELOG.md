@@ -1,3 +1,17 @@
+## [0.185.7](https://github.com/dhis2/metadata-management-app/compare/v0.185.6...v0.185.7) (2026-12-14)
+
+
+### Bug Fixes
+
+* add download pdf button for data sets [DHIS2-22446] ([#1067](https://github.com/dhis2/metadata-management-app/issues/1067)) ([e35ceca](https://github.com/dhis2/metadata-management-app/commit/e35cecaf5fe876f8751f8d6be365119346e74e71))
+
+## [0.185.6](https://github.com/dhis2/metadata-management-app/compare/v0.185.5...v0.185.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* allow editing of root organisation unit ([#1065](https://github.com/dhis2/metadata-management-app/issues/1065)) ([ee48c16](https://github.com/dhis2/metadata-management-app/commit/ee48c16836cf6d766ca286dcd4fea06fefed0fa6))
+
 ## [0.185.5](https://github.com/dhis2/metadata-management-app/compare/v0.185.4...v0.185.5) (2026-12-10)
 
 
