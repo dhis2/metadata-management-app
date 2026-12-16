@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-14T20:46:57.666Z\n"
-"PO-Revision-Date: 2026-12-14T20:46:57.666Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
+"PO-Revision-Date: 2026-12-16T13:21:09.547Z\n"
 
 msgid "schemas"
 msgstr "schemas"
@@ -573,6 +573,21 @@ msgstr "Save and close"
 
 msgid "Required"
 msgstr "Required"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "No organisation units available"
+msgstr "No organisation units available"
+
+msgid "Selected: {{name}}"
+msgstr "Selected: {{name}}"
 
 msgid "Please enter a GeoJSON value"
 msgstr "Please enter a GeoJSON value"
@@ -4470,9 +4485,6 @@ msgstr ""
 msgid "Add a unit inside"
 msgstr "Add a unit inside"
 
-msgid "No organisation units available"
-msgstr "No organisation units available"
-
 msgid "Load more for {{orgUnitName}}"
 msgstr "Load more for {{orgUnitName}}"
 
@@ -6657,9 +6669,6 @@ msgid ""
 msgstr ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
-
-msgid "Clear"
-msgstr "Clear"
 
 msgid "Pattern for automatically generated values"
 msgstr "Pattern for automatically generated values"
