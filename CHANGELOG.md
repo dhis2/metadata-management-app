@@ -1,3 +1,10 @@
+## [0.185.9](https://github.com/dhis2/metadata-management-app/compare/v0.185.8...v0.185.9) (2026-12-16)
+
+
+### Bug Fixes
+
+* download sql view results as xls instead of xlsx [DHIS2-22710] ([#1072](https://github.com/dhis2/metadata-management-app/issues/1072)) ([b84e6c1](https://github.com/dhis2/metadata-management-app/commit/b84e6c17e1d3051b399e957b82349149bfc93572))
+
 ## [0.185.8](https://github.com/dhis2/metadata-management-app/compare/v0.185.7...v0.185.8) (2026-12-16)
 
 
