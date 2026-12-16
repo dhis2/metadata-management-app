@@ -1,3 +1,10 @@
+## [0.185.8](https://github.com/dhis2/metadata-management-app/compare/v0.185.7...v0.185.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* use matching input fields for custom attribute value types [DHIS2-22425] ([#1068](https://github.com/dhis2/metadata-management-app/issues/1068)) ([e9da1fc](https://github.com/dhis2/metadata-management-app/commit/e9da1fc3294d56ca8fc8f317dc08d796f366a252))
+
 ## [0.185.7](https://github.com/dhis2/metadata-management-app/compare/v0.185.6...v0.185.7) (2026-12-14)
 
 

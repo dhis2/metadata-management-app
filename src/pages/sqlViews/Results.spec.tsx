@@ -221,7 +221,7 @@ describe('SqlViewResults', () => {
             const { screen } = await renderResults()
             await openDownloadMenu(screen)
             for (const label of [
-                'Excel (.xlsx)',
+                'Excel (.xls)',
                 'CSV (.csv)',
                 'PDF (.pdf)',
                 'HTML (.html)',
@@ -240,6 +240,13 @@ describe('SqlViewResults', () => {
             ).toHaveAttribute(
                 'href',
                 `http://dhis2-imaginary-test-server/api/sqlViews/${DEFAULT_ID}/data.csv`
+            )
+
+            expect(
+                screen.getByRole('menuitem', { name: 'Excel (.xls)' })
+            ).toHaveAttribute(
+                'href',
+                `http://dhis2-imaginary-test-server/api/sqlViews/${DEFAULT_ID}/data.xls`
             )
         })
     })
