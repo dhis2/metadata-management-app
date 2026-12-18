@@ -1,3 +1,10 @@
+## [0.185.10](https://github.com/dhis2/metadata-management-app/compare/v0.185.9...v0.185.10) (2026-12-18)
+
+
+### Bug Fixes
+
+* rendering options program stage [DHIS2-22382] ([#1069](https://github.com/dhis2/metadata-management-app/issues/1069)) ([88ace5e](https://github.com/dhis2/metadata-management-app/commit/88ace5ea15025fdc3552721201482822c488d251))
+
 ## [0.185.9](https://github.com/dhis2/metadata-management-app/compare/v0.185.8...v0.185.9) (2026-12-16)
 
 
