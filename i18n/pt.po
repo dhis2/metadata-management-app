@@ -7,24 +7,24 @@
 # David Mondlane, 2026
 # Shelsea Chumaio, 2026
 # David Júnior <davidjr.mondlane@gmail.com>, 2026
-# Fernando Domingos Inacio <nando.inaciio1996@gmail.com>, 2026
 # Mozafar Haider, 2026
 # Carlos Macaneta, 2026
 # Edson Nhancale, 2026
-# Philip Larsen Donnelly, 2026
 # Helton Dias, 2026
 # Sheila André <sandre@saudigitus.org>, 2026
 # Viktor Varland <viktor@dhis2.org>, 2026
 # Gabriela Rodriguez <grodriguezcoronado@gmail.com>, 2026
-# Ge Joao <gsimango@saudigitus.org>, 2026
 # Edvin Stava, 2026
+# Ge Joao <gsimango@saudigitus.org>, 2026
+# Philip Larsen Donnelly, 2026
+# Fernando Domingos Inacio <nando.inaciio1996@gmail.com>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
-"Last-Translator: Edvin Stava, 2026\n"
+"Last-Translator: Fernando Domingos Inacio <nando.inaciio1996@gmail.com>, 2026\n"
 "Language-Team: Portuguese (https://app.transifex.com/hisp-uio/teams/100509/pt/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -596,6 +596,21 @@ msgstr "Salvar e fechar"
 
 msgid "Required"
 msgstr "Obrigatório"
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "No"
+msgstr "Não"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "No organisation units available"
+msgstr ""
+
+msgid "Selected: {{name}}"
+msgstr ""
 
 msgid "Please enter a GeoJSON value"
 msgstr ""
@@ -3305,6 +3320,9 @@ msgstr ""
 msgid "Some data set sections failed to save"
 msgstr ""
 
+msgid "Get PDF for data entry"
+msgstr "Obter PDF para entrada de dados"
+
 msgid "Send complete notifications"
 msgstr ""
 
@@ -4318,9 +4336,6 @@ msgid ""
 msgstr ""
 
 msgid "Add a unit inside"
-msgstr ""
-
-msgid "No organisation units available"
 msgstr ""
 
 msgid "Load more for {{orgUnitName}}"
@@ -6221,8 +6236,8 @@ msgstr ""
 msgid "SQL view results"
 msgstr ""
 
-msgid "Excel (.xlsx)"
-msgstr ""
+msgid "Excel (.xls)"
+msgstr "Excel (.xls)"
 
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
@@ -6370,9 +6385,6 @@ msgid ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
 msgstr ""
-
-msgid "Clear"
-msgstr "Limpar"
 
 msgid "Pattern for automatically generated values"
 msgstr ""

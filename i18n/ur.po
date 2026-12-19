@@ -1,13 +1,13 @@
 # Translators:
-# Philip Larsen Donnelly, 2026
 # Viktor Varland <viktor@dhis2.org>, 2026
+# Philip Larsen Donnelly, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
-"Last-Translator: Viktor Varland <viktor@dhis2.org>, 2026\n"
+"Last-Translator: Philip Larsen Donnelly, 2026\n"
 "Language-Team: Urdu (https://app.transifex.com/hisp-uio/teams/100509/ur/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -579,6 +579,21 @@ msgstr "محفوظ کریں اور بند کریں"
 
 msgid "Required"
 msgstr "لازمی"
+
+msgid "Yes"
+msgstr "Ø¬Û ÛØ§Úº"
+
+msgid "No"
+msgstr "ÙÛÛÚº"
+
+msgid "Clear"
+msgstr "کلیئر"
+
+msgid "No organisation units available"
+msgstr ""
+
+msgid "Selected: {{name}}"
+msgstr ""
 
 msgid "Please enter a GeoJSON value"
 msgstr ""
@@ -3285,6 +3300,9 @@ msgstr ""
 msgid "Some data set sections failed to save"
 msgstr ""
 
+msgid "Get PDF for data entry"
+msgstr "ڈیٹا اندراج کے لئے پی ڈی ایف حاصل کریں"
+
 msgid "Send complete notifications"
 msgstr ""
 
@@ -4298,9 +4316,6 @@ msgid ""
 msgstr ""
 
 msgid "Add a unit inside"
-msgstr ""
-
-msgid "No organisation units available"
 msgstr ""
 
 msgid "Load more for {{orgUnitName}}"
@@ -6199,7 +6214,7 @@ msgstr ""
 msgid "SQL view results"
 msgstr ""
 
-msgid "Excel (.xlsx)"
+msgid "Excel (.xls)"
 msgstr ""
 
 msgid "CSV (.csv)"
@@ -6348,9 +6363,6 @@ msgid ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
 msgstr ""
-
-msgid "Clear"
-msgstr "کلیئر"
 
 msgid "Pattern for automatically generated values"
 msgstr ""

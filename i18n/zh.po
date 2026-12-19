@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: easylin <lin_xd@126.com>, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/hisp-uio/teams/100509/zh/)\n"
@@ -582,6 +582,21 @@ msgstr "保存并关闭"
 
 msgid "Required"
 msgstr "必须的"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "No organisation units available"
+msgstr "无组织单位"
+
+msgid "Selected: {{name}}"
+msgstr ""
 
 msgid "Please enter a GeoJSON value"
 msgstr "请输入 GeoJSON 值"
@@ -3324,6 +3339,9 @@ msgstr "数据录入表单未能保存"
 msgid "Some data set sections failed to save"
 msgstr "某些数据集部分未能保存"
 
+msgid "Get PDF for data entry"
+msgstr "获取数据输入的 PDF文档"
+
 msgid "Send complete notifications"
 msgstr "发送完整的通知"
 
@@ -4353,9 +4371,6 @@ msgstr ""
 
 msgid "Add a unit inside"
 msgstr "在内部增加一个单元"
-
-msgid "No organisation units available"
-msgstr "无组织单位"
 
 msgid "Load more for {{orgUnitName}}"
 msgstr "加载更多{{orgUnitName}}"
@@ -6238,8 +6253,8 @@ msgstr "文件资源无法编辑。请将其删除，然后添加一个新的资
 msgid "SQL view results"
 msgstr "SQL 视图结果"
 
-msgid "Excel (.xlsx)"
-msgstr "Excel (.xlsx)"
+msgid "Excel (.xls)"
+msgstr "Excel (.xls)"
 
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
@@ -6387,9 +6402,6 @@ msgid ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
 msgstr "用户必须输入至少这么多字符才能搜索。输入 0 表示没有最小值。"
-
-msgid "Clear"
-msgstr "清除"
 
 msgid "Pattern for automatically generated values"
 msgstr "自动生成数值的模式"

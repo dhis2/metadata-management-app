@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Yury Rogachev <yury@dhis2.org>, 2026\n"
 "Language-Team: Uzbek (Latin) (https://app.transifex.com/hisp-uio/teams/100509/uz@Latn/)\n"
@@ -579,6 +579,21 @@ msgstr ""
 
 msgid "Required"
 msgstr "Majburiy"
+
+msgid "Yes"
+msgstr "Ҳа"
+
+msgid "No"
+msgstr "Йўқ"
+
+msgid "Clear"
+msgstr "Аниқ"
+
+msgid "No organisation units available"
+msgstr ""
+
+msgid "Selected: {{name}}"
+msgstr ""
 
 msgid "Please enter a GeoJSON value"
 msgstr ""
@@ -3285,6 +3300,9 @@ msgstr ""
 msgid "Some data set sections failed to save"
 msgstr ""
 
+msgid "Get PDF for data entry"
+msgstr ""
+
 msgid "Send complete notifications"
 msgstr ""
 
@@ -4300,9 +4318,6 @@ msgid ""
 msgstr ""
 
 msgid "Add a unit inside"
-msgstr ""
-
-msgid "No organisation units available"
 msgstr ""
 
 msgid "Load more for {{orgUnitName}}"
@@ -6170,8 +6185,8 @@ msgstr ""
 msgid "SQL view results"
 msgstr ""
 
-msgid "Excel (.xlsx)"
-msgstr ""
+msgid "Excel (.xls)"
+msgstr "Excel (.xls)"
 
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
@@ -6319,9 +6334,6 @@ msgid ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
 msgstr ""
-
-msgid "Clear"
-msgstr "Аниқ"
 
 msgid "Pattern for automatically generated values"
 msgstr ""
