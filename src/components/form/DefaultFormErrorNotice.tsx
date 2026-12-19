@@ -194,6 +194,11 @@ const errorsWithLabels = (errors: Record<string, string>) => {
     )
 }
 
+const getLabelText = (elem: HTMLLabelElement) =>
+    elem.firstChild?.textContent?.replace('(required)', '').trim()
+
+const FORM_FIELD_DATA_TEST_PREFIX = 'formfields-'
+
 /**
  * We don't have a good way to get the translated labels, so for now
  * we get these from the DOM. This is a best-effort approach.
@@ -201,14 +206,29 @@ const errorsWithLabels = (errors: Record<string, string>) => {
  * in a generic component that can register fields with metadata such as labels.
  */
 const getFieldLabelsBestEffort = () => {
-    const labels = Array.from(document.getElementsByTagName('label'))
-        .filter((elem) => elem.htmlFor)
-        .map((elem) => {
-            const fieldName = elem.htmlFor
-            const label = elem.firstChild?.textContent
-                ?.replace('(required)', '')
-                .trim()
-            return [fieldName, label] as const
+    const labels = new Map<string, string | undefined>()
+
+    // For UI components that do not set `htmlFor` on their label
+    document
+        .querySelectorAll<HTMLElement>(
+            `[data-test^="${FORM_FIELD_DATA_TEST_PREFIX}"]`
+        )
+        .forEach((wrapper) => {
+            const fieldName = wrapper.dataset.test?.slice(
+                FORM_FIELD_DATA_TEST_PREFIX.length
+            )
+            const labelElem = wrapper.querySelector('label')
+            const label = labelElem && getLabelText(labelElem)
+            if (fieldName && label) {
+                labels.set(fieldName, label)
+            }
         })
-    return new Map(labels)
+
+    Array.from(document.getElementsByTagName('label'))
+        .filter((elem) => elem.htmlFor)
+        .forEach((elem) => {
+            labels.set(elem.htmlFor, getLabelText(elem))
+        })
+
+    return labels
 }

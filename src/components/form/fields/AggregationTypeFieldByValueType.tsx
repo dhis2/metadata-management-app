@@ -1,6 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
 import { SingleSelectFieldFF } from '@dhis2/ui'
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Field as FieldRFF, useField, useForm } from 'react-final-form'
 import {
     AGGREGATION_TYPE,
@@ -53,12 +53,20 @@ export function AggregationTypeFieldByValueType({
         valueType as (typeof DISABLING_VALUE_TYPES)[number]
     )
 
+    const wasDisabled = useRef(disabled)
+
     useEffect(() => {
         const currentValue = aggregationTypeField.input.value
         if (disabled && currentValue !== 'NONE') {
             change(fieldName, 'NONE')
             blur(fieldName)
         }
+
+        if (!disabled && wasDisabled.current && currentValue === 'NONE') {
+            change(fieldName, undefined)
+            blur(fieldName)
+        }
+        wasDisabled.current = disabled
     }, [change, blur, disabled, fieldName, aggregationTypeField.input.value])
 
     const schemaSection = useGivenShemaOrSchemaSectionHandleOrThrow({ section })
