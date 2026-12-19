@@ -1,3 +1,10 @@
+## [0.185.11](https://github.com/dhis2/metadata-management-app/compare/v0.185.10...v0.185.11) (2026-12-19)
+
+
+### Bug Fixes
+
+* hide tracker associate and reference value types [DHIS2-21524] [DHIS2-21539] ([#1071](https://github.com/dhis2/metadata-management-app/issues/1071)) ([320f029](https://github.com/dhis2/metadata-management-app/commit/320f029de483c49a6308ccbbc4792e2208a1fb37))
+
 ## [0.185.10](https://github.com/dhis2/metadata-management-app/compare/v0.185.9...v0.185.10) (2026-12-18)
 
 
