@@ -3,6 +3,7 @@ import { render } from '@testing-library/react'
 import React from 'react'
 import schemaMock from '../../__mocks__/schema/optionSet.json'
 import { FOOTER_ID } from '../../app/layout/Layout'
+import { HIDDEN_VALUE_TYPES } from '../../components/form/fields/ValueTypeField'
 import { SECTIONS_MAP, getConstantTranslation } from '../../lib'
 import {
     randomLongString,
@@ -21,6 +22,9 @@ const ATTRIBUTE_TRANSLATIONS: Record<string, string> = {}
 
 const section = SECTIONS_MAP.optionSet
 const mockSchema = schemaMock
+const selectableValueTypes = schemaMock.properties.valueType.constants.filter(
+    (constant) => !HIDDEN_VALUE_TYPES.includes(constant)
+)
 jest.mock('use-debounce', () => ({
     useDebouncedCallback: (fn: any) => fn,
 }))
@@ -186,11 +190,9 @@ describe('Option sets form tests', () => {
                 screen.getByTestId('formfields-valueType'),
                 {
                     selected: 'Text',
-                    options: schemaMock.properties.valueType.constants.map(
-                        (o) => ({
-                            displayName: getConstantTranslation(o),
-                        })
-                    ),
+                    options: selectableValueTypes.map((o) => ({
+                        displayName: getConstantTranslation(o),
+                    })),
                 },
                 screen
             )
@@ -199,18 +201,16 @@ describe('Option sets form tests', () => {
             const { screen } = await renderForm()
             await uiActions.pickOptionFromSelect(
                 screen.getByTestId('formfields-valueType'),
-                schemaMock.properties.valueType.constants.indexOf('MULTI_TEXT'),
+                selectableValueTypes.indexOf('MULTI_TEXT'),
                 screen
             )
             await uiAssertions.expectSelectToExistWithOptions(
                 screen.getByTestId('formfields-valueType'),
                 {
                     selected: getConstantTranslation('MULTI_TEXT'),
-                    options: schemaMock.properties.valueType.constants.map(
-                        (o) => ({
-                            displayName: getConstantTranslation(o),
-                        })
-                    ),
+                    options: selectableValueTypes.map((o) => ({
+                        displayName: getConstantTranslation(o),
+                    })),
                 },
                 screen
             )
@@ -344,11 +344,9 @@ describe('Option sets form tests', () => {
                 screen.getByTestId('formfields-valueType'),
                 {
                     selected: getConstantTranslation(optionSet.valueType),
-                    options: schemaMock.properties.valueType.constants.map(
-                        (o) => ({
-                            displayName: getConstantTranslation(o),
-                        })
-                    ),
+                    options: selectableValueTypes.map((o) => ({
+                        displayName: getConstantTranslation(o),
+                    })),
                     disabled: true,
                 },
                 screen
