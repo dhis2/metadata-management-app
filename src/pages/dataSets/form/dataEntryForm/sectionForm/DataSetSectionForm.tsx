@@ -16,6 +16,7 @@ import {
     createJsonPatchOperations,
     trimTrimmableFields,
     useCreateModel,
+    defaultValueFormatter,
 } from '../../../../../lib'
 import {
     DisplayableModel,
@@ -89,7 +90,7 @@ export const DataSetSectionForm = ({
     const valueFormatter = useCallback(
         (values: PartialSectionFormValues) => {
             return {
-                ...values,
+                ...defaultValueFormatter(values),
                 dataSet: { id: dataSetId },
                 displayOptions:
                     values.displayOptions &&

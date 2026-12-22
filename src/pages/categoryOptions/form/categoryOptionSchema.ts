@@ -1,6 +1,10 @@
 import i18n from '@dhis2/d2-i18n'
 import { z } from 'zod'
-import { getDefaultsOld, modelFormSchemas } from '../../../lib'
+import {
+    defaultValueFormatter,
+    getDefaultsOld,
+    modelFormSchemas,
+} from '../../../lib'
 import { createFormValidate } from '../../../lib/form/validate'
 import { CategoryOptionFormValues } from '../Edit'
 
@@ -59,7 +63,7 @@ export const transformFormValues = <
     values: TValues
 ) => {
     return {
-        ...values,
+        ...defaultValueFormatter(values),
         sharing: {
             public: 'rwrw----',
         },

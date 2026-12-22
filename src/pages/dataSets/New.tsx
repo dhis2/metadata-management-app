@@ -8,7 +8,12 @@ import {
     SectionedFormErrorNotice,
 } from '../../components'
 import { DefaultFormFooter } from '../../components/form/DefaultFormFooter'
-import { SectionedFormProvider, SECTIONS_MAP, useOnSubmitNew } from '../../lib'
+import {
+    defaultValueFormatter,
+    SectionedFormProvider,
+    SECTIONS_MAP,
+    useOnSubmitNew,
+} from '../../lib'
 import { DataSetValues } from './Edit'
 import { DataSetFormContents } from './form/DataSetFormContents'
 import { initialValues, validate } from './form/dataSetFormSchema'
@@ -22,7 +27,7 @@ export const dataSetValueFormatter = <
 >(
     values: TValues
 ) => {
-    const withoutSections = omit(values, 'sections')
+    const withoutSections = omit(defaultValueFormatter(values), 'sections')
     return {
         ...withoutSections,
         displayOptions:
