@@ -36,6 +36,7 @@ import { DataSetFormDescriptor } from './form/formDescriptor'
 import { dataSetValueFormatter } from './New'
 
 const section = SECTIONS_MAP.dataSet
+const MAX_SECTION_CODE_LENGTH = 50
 
 // cloning fetches expanded section broader section than normal Edit page
 type ClonedSection = Omit<SectionFormValues, 'dataSet'>
@@ -54,7 +55,7 @@ export const Component = () => {
         params: {
             fields: [
                 ...fieldFilters,
-                `sections[${sectionFieldFilters.join(',')}]`,
+                `sections[${sectionFieldFilters.join(',')},translations]`,
             ],
         },
     }
@@ -74,7 +75,16 @@ export const Component = () => {
     )
 
     const initialValues = useMemo(
-        () => (dataSetQuery.data ? omit(dataSetQuery.data, 'id') : undefined),
+        () =>
+            dataSetQuery.data && {
+                ...omit(dataSetQuery.data, 'id'),
+                // the JSON string from api needs to be parsed for use in form
+                displayOptions:
+                    dataSetQuery.data.displayOptions &&
+                    (typeof dataSetQuery.data.displayOptions === 'string'
+                        ? JSON.parse(dataSetQuery.data.displayOptions)
+                        : dataSetQuery.data.displayOptions),
+            },
         [dataSetQuery.data]
     )
     const dataSetSections = useMemo(
@@ -141,7 +151,10 @@ export const Component = () => {
                             ...omit(section, ['id']),
                             dataSet: { id: newDataSetId },
                             code: section.code
-                                ? `${newDataSetId}_${section.code}`
+                                ? `${newDataSetId}_${section.code}`.slice(
+                                      0,
+                                      MAX_SECTION_CODE_LENGTH
+                                  )
                                 : null,
                             sortOrder: index,
                         })
