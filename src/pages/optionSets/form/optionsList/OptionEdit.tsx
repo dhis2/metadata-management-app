@@ -33,6 +33,7 @@ import {
     trimTrimmableFields,
     useCreateModel,
     ATTRIBUTE_VALUES_FIELD_FILTERS,
+    defaultValueFormatter,
 } from '../../../../lib'
 import { Option } from '../../../../types/generated'
 import { PickWithFieldFilters } from '../../../../types/models'
@@ -172,7 +173,7 @@ export const OptionForm = ({ option, onSubmit, onCancel }: OptionFormProps) => {
     const valueFormatter = useCallback(
         (values: SubmittedOptionFormValues) => {
             return {
-                ...values,
+                ...defaultValueFormatter(values),
                 optionSet: { id: optionSetId },
             }
         },

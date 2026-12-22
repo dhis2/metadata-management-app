@@ -2,7 +2,6 @@ import type {
     AttributeValue,
     PickWithFieldFilters,
 } from '../../../types/generated'
-import { getInititalValueForValueType } from '../valueType'
 import { AttributeMetadata } from './useCustomAttributesQuery'
 
 export type PartialAttributeValue = PickWithFieldFilters<
@@ -24,9 +23,7 @@ export const getAllAttributeValues = <
     )
 
     const attributeValues = attributes.map((attribute) => {
-        const value =
-            attributeValuesMap.get(attribute.id)?.value ||
-            getInititalValueForValueType(attribute.valueType)
+        const value = attributeValuesMap.get(attribute.id)?.value
         return { attribute, value }
     })
 

@@ -108,13 +108,6 @@ export const getValidateForValueType = (
     return undefined
 }
 
-export const getInititalValueForValueType = (type: ValueType) => {
-    if (type === 'BOOLEAN') {
-        return 'false'
-    }
-    return ''
-}
-
 export const getValueTypeOptions = (): { value: ValueType; label: string }[] =>
     Object.entries(VALUE_TYPE).map(([value, label]) => ({
         value: value as ValueType,
