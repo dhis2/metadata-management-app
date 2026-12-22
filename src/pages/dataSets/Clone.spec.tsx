@@ -46,6 +46,7 @@ jest.mock('./form/DataSetFormContents', () => {
 const section = SECTIONS_MAP.dataSet
 
 describe('Data set clone tests', () => {
+    const readDataSetMock = jest.fn()
     const createDataSetMock = jest.fn()
     const createSectionMock = jest.fn()
     const createCustomFormMock = jest.fn()
@@ -100,6 +101,7 @@ describe('Data set clone tests', () => {
                     customData={{
                         dataSets: (type: string, params: any) => {
                             if (type === 'read' && params?.id === clonedId) {
+                                readDataSetMock(params)
                                 return dataSet
                             }
                             if (type === 'create') {
@@ -191,6 +193,82 @@ describe('Data set clone tests', () => {
             (payload) => payload.displayName === 'Section B'
         )
         expect(sectionBPayload.code).toBeNull()
+    })
+
+    it('preserves the displayOptions of the data set and its sections', async () => {
+        const dataSetDisplayOptions =
+            '{"customText":{"header":"Header","align":"center"}}'
+        const sectionDisplayOptions =
+            '{"pivotMode":"n/a","beforeSectionText":"Before"}'
+        const originalDataSet = clonedDataSet()
+        const { screen } = await renderClonePage({
+            dataSet: {
+                ...originalDataSet,
+                displayOptions: dataSetDisplayOptions,
+                sections: [
+                    {
+                        ...originalDataSet.sections[0],
+                        displayOptions: sectionDisplayOptions,
+                    },
+                ],
+            },
+        })
+        await waitForFormToLoad(screen)
+
+        await uiActions.submitForm(screen)
+
+        await waitFor(() => expect(createSectionMock).toHaveBeenCalledTimes(1))
+        expect(createDataSetMock).toHaveBeenCalledTimes(1)
+        expect(createDataSetMock.mock.calls[0][0].data.displayOptions).toBe(
+            dataSetDisplayOptions
+        )
+        expect(createSectionMock.mock.calls[0][0].data.displayOptions).toBe(
+            sectionDisplayOptions
+        )
+    })
+
+    it('copies section translations', async () => {
+        const translations = [
+            { locale: 'fr', property: 'NAME', value: 'Section A (fr)' },
+        ]
+        const originalDataSet = clonedDataSet()
+        const { screen } = await renderClonePage({
+            dataSet: {
+                ...originalDataSet,
+                sections: [{ ...originalDataSet.sections[0], translations }],
+            },
+        })
+        await waitForFormToLoad(screen)
+
+        expect(readDataSetMock.mock.calls[0][0].params.fields).toContainEqual(
+            expect.stringMatching(/^sections\[.*translations/)
+        )
+
+        await uiActions.submitForm(screen)
+
+        await waitFor(() => expect(createSectionMock).toHaveBeenCalledTimes(1))
+        expect(createSectionMock.mock.calls[0][0].data.translations).toEqual(
+            translations
+        )
+    })
+
+    it('limits the cloned section code to 50 characters', async () => {
+        const longCode = 'A'.repeat(38) + 'B'.repeat(12)
+        const originalDataSet = clonedDataSet()
+        const { screen } = await renderClonePage({
+            dataSet: {
+                ...originalDataSet,
+                sections: [{ ...originalDataSet.sections[0], code: longCode }],
+            },
+        })
+        await waitForFormToLoad(screen)
+
+        await uiActions.submitForm(screen)
+
+        await waitFor(() => expect(createSectionMock).toHaveBeenCalledTimes(1))
+        const { code } = createSectionMock.mock.calls[0][0].data
+        expect(code).toHaveLength(50)
+        expect(code).toBe(`${newDataSetId}_${'A'.repeat(38)}`)
     })
 
     it('re-creates the custom form against the new data set with a fresh id', async () => {
