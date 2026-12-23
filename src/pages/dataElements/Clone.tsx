@@ -8,7 +8,7 @@ import {
     ATTRIBUTE_VALUES_FIELD_FILTERS,
     SECTIONS_MAP,
     useBoundResourceQueryFn,
-    useOnSubmitNew,
+    useOnSubmitNewWithGroups,
 } from '../../lib'
 import { DataElement, PickWithFieldFilters } from '../../types/generated'
 import { DataElementFormFields, validate } from './form'
@@ -33,6 +33,7 @@ const fieldFilters = [
     'optionSet[id,displayName,valueType]',
     'legendSets[id,displayName]',
     'aggregationLevels',
+    'dataElementGroups[id,displayName]',
 ] as const
 
 export type DataElementFormValues = PickWithFieldFilters<
@@ -58,8 +59,11 @@ export const Component = () => {
         queryFn: queryFn<DataElementFormValues>,
     })
 
-    const onSubmit = useOnSubmitNew<Omit<DataElementFormValues, 'id'>>({
+    const onSubmit = useOnSubmitNewWithGroups<
+        Omit<DataElementFormValues, 'id'>
+    >({
         section,
+        groupResource: 'dataElementGroups',
     })
 
     const initialValues = useMemo(() => {

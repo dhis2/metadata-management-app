@@ -16,7 +16,7 @@ import {
     DEFAULT_FIELD_FILTERS,
     SectionedFormProvider,
     SECTIONS_MAP,
-    useOnSubmitNew,
+    useOnSubmitNewWithGroups,
 } from '../../lib'
 import { useBoundResourceQueryFn } from '../../lib/query/useBoundQueryFn'
 import { IndicatorFormDescriptor } from './form/formDescriptor'
@@ -43,6 +43,7 @@ const fieldFilters = [
     'indicatorType[id,displayName]',
     'legendSets[id,displayName]',
     'style[color,icon]',
+    'indicatorGroups[id,displayName]',
 ] as const
 
 const section = SECTIONS_MAP.indicator
@@ -64,8 +65,9 @@ export const Component = () => {
         queryFn: queryFn<IndicatorFormValues>,
     })
 
-    const onSubmit = useOnSubmitNew<Omit<IndicatorFormValues, 'id'>>({
+    const onSubmit = useOnSubmitNewWithGroups<Omit<IndicatorFormValues, 'id'>>({
         section,
+        groupResource: 'indicatorGroups',
     })
 
     const initialValues = useMemo(() => {

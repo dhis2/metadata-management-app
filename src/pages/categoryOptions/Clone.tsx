@@ -7,7 +7,7 @@ import { DefaultCloneFormContents } from '../../components/form/DefaultFormConte
 import {
     ATTRIBUTE_VALUES_FIELD_FILTERS,
     SECTIONS_MAP,
-    useOnSubmitNew,
+    useOnSubmitNewWithGroups,
 } from '../../lib'
 import { useBoundResourceQueryFn } from '../../lib/query/useBoundQueryFn'
 import { CategoryOptionFormValues } from './Edit'
@@ -25,6 +25,7 @@ const fieldFilters = [
     'startDate',
     'endDate',
     'organisationUnits[id,displayName,path]',
+    'categoryOptionGroups[id,displayName]',
 ] as const
 
 const section = SECTIONS_MAP.categoryOption
@@ -46,8 +47,11 @@ export const Component = () => {
         queryFn: queryFn<CategoryOptionFormValues>,
     })
 
-    const onSubmit = useOnSubmitNew<Omit<CategoryOptionFormValues, 'id'>>({
+    const onSubmit = useOnSubmitNewWithGroups<
+        Omit<CategoryOptionFormValues, 'id'>
+    >({
         section,
+        groupResource: 'categoryOptionGroups',
     })
 
     const initialValues = useMemo(() => {
