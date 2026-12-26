@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-12-02T09:43:36.741Z\n"
+"POT-Creation-Date: 2026-12-16T13:21:09.547Z\n"
 "PO-Revision-Date: 2025-09-23 13:28+0000\n"
 "Last-Translator: Jiří Podhorecký <jirka.p@volny.cz>, 2026\n"
 "Language-Team: Czech (https://app.transifex.com/hisp-uio/teams/100509/cs/)\n"
@@ -581,6 +581,21 @@ msgstr "Uložit a zavřít"
 
 msgid "Required"
 msgstr "Vyžadováno"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Clear"
+msgstr "Vyčistit"
+
+msgid "No organisation units available"
+msgstr "Žádné organizační jednotky nejsou k dispozici"
+
+msgid "Selected: {{name}}"
+msgstr ""
 
 msgid "Please enter a GeoJSON value"
 msgstr "Zadejte prosím hodnotu GeoJSON"
@@ -3318,6 +3333,9 @@ msgstr ""
 msgid "Some data set sections failed to save"
 msgstr ""
 
+msgid "Get PDF for data entry"
+msgstr "Získat PDF pro zadávání dat"
+
 msgid "Send complete notifications"
 msgstr "Odesílání kompletních oznámení"
 
@@ -4345,9 +4363,6 @@ msgstr ""
 
 msgid "Add a unit inside"
 msgstr ""
-
-msgid "No organisation units available"
-msgstr "Žádné organizační jednotky nejsou k dispozici"
 
 msgid "Load more for {{orgUnitName}}"
 msgstr "Načíst další pro {{orgUnitName}}"
@@ -6306,8 +6321,8 @@ msgstr ""
 msgid "SQL view results"
 msgstr ""
 
-msgid "Excel (.xlsx)"
-msgstr ""
+msgid "Excel (.xls)"
+msgstr "Excel (.xls)"
 
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
@@ -6455,9 +6470,6 @@ msgid ""
 "Users must enter at least this many characters to search. Enter 0 for no "
 "minimum."
 msgstr ""
-
-msgid "Clear"
-msgstr "Vyčistit"
 
 msgid "Pattern for automatically generated values"
 msgstr ""

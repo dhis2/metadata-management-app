@@ -22,7 +22,7 @@ msgid "schemas"
 msgstr "架构"
 
 msgid "Learn more"
-msgstr ""
+msgstr "了解更多"
 
 msgid "This page is not enabled for for the software version you are using"
 msgstr "您使用的软件版本未启用此页面"
@@ -596,7 +596,7 @@ msgid "No organisation units available"
 msgstr "无组织单位"
 
 msgid "Selected: {{name}}"
-msgstr ""
+msgstr "已选中：{{name}}"
 
 msgid "Please enter a GeoJSON value"
 msgstr "请输入 GeoJSON 值"
@@ -5015,12 +5015,12 @@ msgid "Add a period boundary"
 msgstr "添加句号边界"
 
 msgid "Change data source?"
-msgstr ""
+msgstr "更改数据源？"
 
 msgid ""
 "Changing the data source will reset the period boundaries and remove any "
 "custom period boundaries you have added."
-msgstr ""
+msgstr "更改数据源将重置时间段边界，并删除您添加的任何自定义时间段边界。"
 
 msgid "Continue"
 msgstr "继续"
